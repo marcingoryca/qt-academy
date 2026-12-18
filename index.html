@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNAL — akademia Qt</title>
+  <meta name="description" content="Naucz się Qt od podstaw do poziomu ninja: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku, bez kompilatora w przeglądarce.">
+  <meta name="theme-color" content="#f5f8f6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d2c'/%3E%3Ccircle cx='32' cy='30' r='14' fill='none' stroke='%2341cd52' stroke-width='5'/%3E%3Cpath d='M40 39l9 9' stroke='%2341cd52' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>SIGNAL<small>akademia Qt</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki">Ścieżki</a>
+        <a href="#program">Program</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#qml">QML</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Akademia Qt · po polsku</div>
+        <h1>Od pierwszego okna do <em>poziomu&nbsp;ninja.</em></h1>
+        <p>Qt od absolutnych podstaw po architekturę dużej aplikacji. QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć i wydajność — czysta teoria bez kompilatora w przeglądarce.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10</strong><span>kursów</span></div>
+          <div><strong>40</strong><span>lekcji</span></div>
+          <div><strong>2</strong><span>ścieżki</span></div>
+          <div><strong>100%</strong><span>po polsku</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="qSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfdfb"/>
+                <stop offset="0.62" stop-color="#eef8f1"/>
+                <stop offset="1" stop-color="#e2f2e7"/>
+              </linearGradient>
+              <linearGradient id="qTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a7f3d0"/>
+                <stop offset="0.55" stop-color="#34d399"/>
+                <stop offset="1" stop-color="#0e9f6e"/>
+              </linearGradient>
+              <linearGradient id="qSide" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#123c2e"/>
+                <stop offset="1" stop-color="#0b2b21"/>
+              </linearGradient>
+              <linearGradient id="qCard" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#e9f7ef"/>
+              </linearGradient>
+              <radialGradient id="qGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0e9f6e" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#0e9f6e" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="qCyan" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#06b6d4" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="qAmber" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f59e0b" stop-opacity="0.18"/>
+                <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="qBlur"><feGaussianBlur stdDeviation="16"/></filter>
+              <filter id="qBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+              <filter id="qShadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0b3d2c" flood-opacity="0.18"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#qSky)"/>
+
+            <g stroke="#c7e4d3" stroke-width="1" opacity="0.55">
+              <path d="M0 356 H720 M0 402 H720 M0 452 H720"/>
+              <path d="M100 330 H620 M70 380 H650"/>
+              <path d="M150 300 H570 M120 400 H600"/>
+            </g>
+
+            <circle cx="280" cy="190" r="240" fill="url(#qGlow)"/>
+            <circle cx="555" cy="330" r="210" fill="url(#qCyan)"/>
+            <circle cx="430" cy="90" r="150" fill="url(#qAmber)"/>
+
+            <!-- okno aplikacji -->
+            <g filter="url(#qShadow)">
+              <rect x="92" y="58" width="536" height="404" rx="18" fill="#ffffff"/>
+            </g>
+            <rect x="92" y="58" width="536" height="404" rx="18" fill="none" stroke="rgba(11,61,44,.14)" stroke-width="1.5"/>
+            <path d="M92 94h536" stroke="rgba(11,61,44,.12)"/>
+            <circle cx="116" cy="76" r="4" fill="#f87171"/>
+            <circle cx="132" cy="76" r="4" fill="#fbbf24"/>
+            <circle cx="148" cy="76" r="4" fill="#34d399"/>
+            <text x="170" y="80" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7f74">signal · main.qml</text>
+
+            <!-- sidebar -->
+            <path d="M92 94h138v368H110a18 18 0 0 1-18-18Z" fill="url(#qSide)"/>
+            <g fill="rgba(209,250,229,.16)">
+              <rect x="110" y="116" width="102" height="10" rx="5"/>
+              <rect x="110" y="142" width="82" height="8" rx="4"/>
+              <rect x="110" y="162" width="94" height="8" rx="4"/>
+              <rect x="110" y="182" width="70" height="8" rx="4"/>
+              <rect x="110" y="212" width="88" height="8" rx="4"/>
+              <rect x="110" y="232" width="96" height="8" rx="4"/>
+            </g>
+            <rect x="106" y="140" width="110" height="14" rx="7" fill="rgba(65,205,82,.22)"/>
+            <text x="110" y="292" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(209,250,229,.5)">QOBJECT TREE</text>
+            <g stroke="rgba(65,205,82,.42)" stroke-width="1.2" fill="none">
+              <path d="M116 310v20h34v14M116 330h-4v14"/>
+              <circle cx="116" cy="310" r="4" fill="#41cd52" stroke="none"/>
+              <circle cx="150" cy="344" r="3" fill="#34d399" stroke="none"/>
+              <circle cx="112" cy="344" r="3" fill="#0ea5e9" stroke="none"/>
+            </g>
+
+            <!-- treść -->
+            <text x="254" y="132" font-family="Manrope, sans-serif" font-size="20" font-weight="700" fill="#0b3d2c">Projekty</text>
+            <text x="254" y="152" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74">modele · widoki · sygnały</text>
+
+            <g filter="url(#qBlur4)" opacity="0.5">
+              <rect x="254" y="172" width="158" height="98" rx="12" fill="#d1fae5"/>
+              <rect x="426" y="172" width="158" height="98" rx="12" fill="#cffafe"/>
+            </g>
+            <g>
+              <rect x="254" y="172" width="158" height="98" rx="12" fill="url(#qCard)" stroke="rgba(11,61,44,.1)"/>
+              <rect x="272" y="190" width="30" height="30" rx="8" fill="#0e9f6e"/>
+              <path d="M279 205l5 5 10-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="272" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Model danych</text>
+              <text x="272" y="256" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">QAbstractTableModel</text>
+            </g>
+            <g>
+              <rect x="426" y="172" width="158" height="98" rx="12" fill="url(#qCard)" stroke="rgba(11,61,44,.1)"/>
+              <circle cx="452" cy="206" r="12" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+              <circle cx="452" cy="206" r="4" fill="#0ea5e9"/>
+              <text x="444" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Sygnały</text>
+              <text x="444" y="256" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">signal · slot · connect</text>
+            </g>
+
+            <rect x="254" y="288" width="330" height="98" rx="12" fill="#f4fbf7" stroke="rgba(11,61,44,.08)"/>
+            <text x="272" y="312" font-family="JetBrains Mono, monospace" font-size="8" fill="#7b8f83">SIGNAL MONITOR</text>
+            <g font-family="JetBrains Mono, monospace" font-size="8" fill="#43584c">
+              <text x="272" y="334">clicked()  →  onOtworz  · 0.11 ms</text>
+              <text x="272" y="350">started()  →  pracuj()  · 0.08 ms</text>
+              <text x="272" y="366">dataChanged → repaint  · 0.04 ms</text>
+            </g>
+            <rect x="272" y="374" width="294" height="1" fill="rgba(11,61,44,.08)"/>
+            <circle cx="276" cy="386" r="3" fill="#41cd52"/>
+            <text x="286" y="389" font-family="JetBrains Mono, monospace" font-size="8" fill="#0b7a56">event loop: healthy · 60 fps</text>
+
+            <!-- graf sygnału -->
+            <g stroke="#0e9f6e" stroke-width="1.8" fill="none" opacity="0.55">
+              <path d="M660 122c-36 8-48 30-48 54"/>
+              <path d="M660 122c26 18 30 42 18 64"/>
+            </g>
+            <g>
+              <circle cx="660" cy="122" r="22" fill="#ffffff" stroke="#0e9f6e" stroke-width="2"/>
+              <circle cx="660" cy="122" r="7" fill="#0e9f6e"/>
+              <circle cx="612" cy="182" r="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+              <circle cx="680" cy="190" r="14" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+            </g>
+            <text x="640" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7f74">QObject</text>
+            <text x="586" y="208" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b7f74">slot()</text>
+            <text x="668" y="216" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b7f74">QML</text>
+
+            <ellipse cx="360" cy="486" rx="210" ry="30" fill="#0e9f6e" opacity="0.16" filter="url(#qBlur)"/>
+
+            <g transform="translate(72,442)" stroke-linecap="round">
+              <circle cx="0" cy="0" r="26" fill="rgba(255,255,255,.92)" stroke="#c7e4d3"/>
+              <path d="M0 0 L18 0" stroke="#0e9f6e" stroke-width="2"/>
+              <path d="M0 0 L-10 14" stroke="#0ea5e9" stroke-width="2"/>
+              <path d="M0 0 L0 -18" stroke="#f59e0b" stroke-width="2"/>
+              <text x="22" y="4" fill="#0b7a56" font-family="JetBrains Mono, monospace" font-size="9">Q</text>
+              <text x="-24" y="24" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9">M</text>
+              <text x="-3" y="-24" fill="#b45309" font-family="JetBrains Mono, monospace" font-size="9">C</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" fill="#7b8f83" font-size="9">
+              <text x="556" y="460">frame 0187</text>
+              <text x="556" y="476">QT 6 · 0.55 ms</text>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">main.qml</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span data-icon="move"></span>
+            <span class="is-active" data-icon="frame"></span>
+            <span data-icon="sun"></span>
+            <span data-icon="layers"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Signal Monitor</span><i>Qt 6</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#a7f3d0,#0e9f6e)"></span><span class="name">QApplication::exec</span><span class="mode">0.02 ms</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#7dd3fc,#0284c7)"></span><span class="name">clicked() → slot</span><span class="mode">0.11 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fde68a,#d97706)"></span><span class="name">QThread::started</span><span class="mode">0.08 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#5eead4,#0f766e)"></span><span class="name">QAbstractItemModel::data</span><span class="mode">0.04 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"></span><span class="name">QQmlEngine::load</span><span class="mode">0.30 ms</span></div>
+            <footer><span>5 zdarzeń</span><span>0.55 ms</span></footer>
+          </div>
+        </div>
+        <div class="art-note"><span class="dot"></span><span><strong>40 lekcji</strong> · od pierwszego okna do architektury</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>Qt</b> · QObject · Signal · Slot · Event Loop · QWidget · Layout · QSS · Model/View · Delegate · QML · Qt Quick · Binding · QThread · QtConcurrent · Network · JSON · CMake · MOC · Qt Creator · windeployqt ·</span>
+      <span><b>Qt</b> · QObject · Signal · Slot · Event Loop · QWidget · Layout · QSS · Model/View · Delegate · QML · Qt Quick · Binding · QThread · QtConcurrent · Network · JSON · CMake · MOC · Qt Creator · windeployqt ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
+          <h2>Jeden framework. Dwie <em>drogi.</em></h2>
+        </div>
+        <p>Fundamenty prowadzą od pierwszego okna do QML. Poziom ninja wchodzi tam, gdzie liczą się wątki, architektura, pomiar i dostarczenie aplikacji.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Program</div>
+          <h2>Dziesięć kursów. <em>Zero lania wody.</em></h2>
+        </div>
+        <p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i lista rzeczy do sprawdzenia we własnym projekcie. Platforma daje teorię — resztę robisz w Qt Creator.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow">Metoda</div>
+          <h2>Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
+          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania we własnym projekcie. Platforma nie kompiluje kodu — Ty masz pełną kontrolę nad narzędziami.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div><h3>Czytasz zwięźle</h3><p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div><h3>Sprawdzasz w Qt Creator</h3><p>Kod z lekcji przenosisz do własnego projektu. Budujesz, uruchamiasz i debugujesz po swojemu.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div><h3>Utrwalasz quizem</h3><p>Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-panel">
+          <div class="pipeline-head"><span class="dot"></span> Qt · jedna aplikacja</div>
+          <div class="pipeline-flow">
+            <div class="pf-stage"><span>01</span><strong>QObject</strong><em>tożsamość + własność</em></div>
+            <div class="pf-stage"><span>02</span><strong>Signal</strong><em>zdarzenie</em></div>
+            <div class="pf-stage"><span>03</span><strong>Slot</strong><em>reakcja</em></div>
+            <div class="pf-stage"><span>04</span><strong>Event loop</strong><em>rozdzielanie</em></div>
+            <div class="pf-stage"><span>05</span><strong>Model/View</strong><em>dane i prezentacja</em></div>
+            <div class="pf-stage"><span>06</span><strong>Deploy</strong><em>biblioteki + wtyczki</em></div>
+          </div>
+          <div class="pipeline-note"><span>Deklarujesz</span><span>Qt reaguje</span><span>Ty utrzymujesz</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="qml">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0">Ścieżka 02</div>
+          <h2>QML.<br>Od deklaracji do <em>sceny.</em></h2>
+          <p>Nie uczymy kopiowania gotowych ekranów. Uczymy modelu: bindingi i ich zależności, stany i przejścia, komponenty, wirtualizowane listy oraz integracja typów C++ z silnikiem QML.</p>
+          <div class="lookdev-tags">
+            <span>Binding</span>
+            <span>Anchors</span>
+            <span>States</span>
+            <span>ListView</span>
+            <span>QML_ELEMENT</span>
+            <span>Scene graph</span>
+          </div>
+          <a href="platform.html#/course/qml" class="btn btn--primary">Wejdź w kurs QML <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="lvBg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbfdfb"/>
+                <stop offset="0.55" stop-color="#eef8f1"/>
+                <stop offset="1" stop-color="#e4f6ec"/>
+              </linearGradient>
+              <radialGradient id="lvGreen" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0e9f6e" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#0e9f6e" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvCyan2" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#06b6d4" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lvCard2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#f0fbf5"/>
+              </linearGradient>
+              <filter id="lvBlur2"><feGaussianBlur stdDeviation="18"/></filter>
+              <filter id="lvBlur7"><feGaussianBlur stdDeviation="6"/></filter>
+              <filter id="lvShadow2"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#0b3d2c" flood-opacity="0.16"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#lvBg2)"/>
+            <circle cx="230" cy="220" r="220" fill="url(#lvGreen)"/>
+            <circle cx="500" cy="320" r="230" fill="url(#lvCyan2)"/>
+
+            <ellipse cx="320" cy="530" rx="240" ry="40" fill="#0e9f6e" opacity="0.16" filter="url(#lvBlur2)"/>
+
+            <!-- karta aplikacji -->
+            <g filter="url(#lvShadow2)">
+              <rect x="110" y="120" width="420" height="380" rx="20" fill="#ffffff"/>
+            </g>
+            <rect x="110" y="120" width="420" height="380" rx="20" fill="none" stroke="rgba(11,61,44,.12)"/>
+            <path d="M110 158h420" stroke="rgba(11,61,44,.1)"/>
+            <circle cx="132" cy="139" r="4" fill="#f87171"/>
+            <circle cx="148" cy="139" r="4" fill="#fbbf24"/>
+            <circle cx="164" cy="139" r="4" fill="#34d399"/>
+            <text x="186" y="143" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7f74">Main.qml</text>
+
+            <text x="136" y="196" font-family="Manrope, sans-serif" font-size="18" font-weight="700" fill="#0b3d2c">Ulubione</text>
+            <text x="136" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74">bindingi aktualizują się same</text>
+
+            <g>
+              <rect x="136" y="236" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
+              <rect x="152" y="252" width="26" height="26" rx="8" fill="#0e9f6e"/>
+              <text x="192" y="262" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Alfa</text>
+              <text x="192" y="278" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">12 zadań · 4 aktywne</text>
+              <circle cx="476" cy="266" r="5" fill="#41cd52"/>
+            </g>
+            <g>
+              <rect x="136" y="306" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
+              <rect x="152" y="322" width="26" height="26" rx="8" fill="#0ea5e9"/>
+              <text x="192" y="332" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Beta</text>
+              <text x="192" y="348" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">8 zadań · 2 aktywne</text>
+              <circle cx="476" cy="336" r="5" fill="#cbd5e1"/>
+            </g>
+            <g>
+              <rect x="136" y="376" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
+              <rect x="152" y="392" width="26" height="26" rx="8" fill="#f59e0b"/>
+              <text x="192" y="402" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Gamma</text>
+              <text x="192" y="418" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">21 zadań · 9 aktywnych</text>
+              <circle cx="476" cy="406" r="5" fill="#41cd52"/>
+            </g>
+
+            <rect x="136" y="456" width="120" height="28" rx="14" fill="#0e9f6e"/>
+            <text x="160" y="474" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#ffffff">Nowy projekt</text>
+
+            <g stroke="#0e9f6e" stroke-width="1.5" fill="none" opacity="0.55" stroke-dasharray="4 4">
+              <path d="M560 250c-30 10-42 32-42 58"/>
+              <path d="M560 250c22 14 28 38 16 58"/>
+            </g>
+            <g>
+              <circle cx="560" cy="250" r="18" fill="#ffffff" stroke="#0e9f6e" stroke-width="2"/>
+              <text x="554" y="254" font-family="JetBrains Mono, monospace" font-size="8" fill="#0b7a56">id</text>
+              <circle cx="518" cy="308" r="11" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+              <circle cx="576" cy="308" r="11" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7f74">
+              <text x="78" y="548">width: parent.width / 2</text>
+              <text x="360" y="574">anchors.fill: parent</text>
+              <text x="438" y="220">state: active</text>
+            </g>
+
+            <g stroke="#c7e4d3" stroke-width="1" fill="none" opacity="0.7">
+              <rect x="42" y="452" width="120" height="18" rx="6"/>
+              <text x="52" y="465" font-family="JetBrains Mono, monospace" font-size="8" fill="#7b8f83">60 FPS · QML</text>
+            </g>
+          </svg>
+          <div class="palette-float" aria-label="Paleta kolorów">
+            <span>Qt</span>
+            <button class="sw" style="background:#0e9f6e" data-hex="#0e9f6e" aria-label="Kopiuj #0e9f6e"></button>
+            <button class="sw" style="background:#0f766e" data-hex="#0f766e" aria-label="Kopiuj #0f766e"></button>
+            <button class="sw" style="background:#41cd52" data-hex="#41cd52" aria-label="Kopiuj #41cd52"></button>
+            <button class="sw" style="background:#0ea5e9" data-hex="#0ea5e9" aria-label="Kopiuj #0ea5e9"></button>
+            <button class="sw" style="background:#f5f8f6" data-hex="#f5f8f6" aria-label="Kopiuj #f5f8f6"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2>Zanim <em>zaczniemy.</em></h2>
+          <p>Najczęstsze pytania osób, które chcą nauczyć się Qt świadomie, a nie kolekcjonować tutoriale.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
+            <p>W Qt — tak. Zaczynamy od modelu obiektowego i pierwszego okna. Zakładamy jednak podstawy C++: klasy, dziedziczenie, wskaźniki, referencje i RAII. Jeśli ich nie masz, najpierw ogarnij C++ — Qt będzie wtedy znacznie prostsze.</p>
+          </details>
+          <details>
+            <summary>Czy platforma kompiluje mój kod? <span class="plus"></span></summary>
+            <p>Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do Qt Creator, budujesz i debugujesz we własnym projekcie. Platforma daje teorię, fragmenty kodu, quizy i notatki.</p>
+          </details>
+          <details>
+            <summary>Czego potrzebuję do nauki? <span class="plus"></span></summary>
+            <p>Komputera z Qt 6, Qt Creator i kompilatorem (MSVC, MinGW lub Clang) oraz CMake. Do kursu QML przyda się moduł Qt Quick. Do wątków i sieci nie potrzebujesz dodatkowych bibliotek — wszystko jest w Qt.</p>
+          </details>
+          <details>
+            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
+            <p>Łącznie to około 37 godzin lekcji i drugie tyle praktyki we własnym projekcie. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomej architektury i wydajności. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+          </details>
+          <details>
+            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
+            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2>Otwórz Qt Creator.<br>I <em>zacznij.</em></h2>
+          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>SIGNAL<small>akademia Qt</small></span>
+          </a>
+          <p>Niezbędnik warsztatowy dla osób, które chcą zrozumieć Qt. Obiekty, sygnały, QML i architektura bez zbędnych ozdobników.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Platforma</h3>
+            <a href="platform.html#/dashboard">Panel nauki</a>
+            <a href="platform.html#/courses">Katalog kursów</a>
+            <a href="platform.html#/cheatsheet">Ściągawka</a>
+            <a href="platform.html#/badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h3>Ścieżki</h3>
+            <a href="platform.html#/path/core">Qt — fundamenty</a>
+            <a href="platform.html#/path/advanced">Qt — poziom ninja</a>
+            <a href="platform.html#/course/fundamenty">Fundamenty Qt</a>
+            <a href="platform.html#/course/sygnaly">Sygnały i sloty</a>
+          </div>
+          <div class="footer-col">
+            <h3>Informacje</h3>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda">Metoda</a>
+            <a href="README.md">Dokumentacja</a>
+            <a href="platform.html#/dashboard">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 SIGNAL · akademia Qt</div>
+        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-sygnaly.js"></script>
+  <script src="assets/js/courses-03-widzety.js"></script>
+  <script src="assets/js/courses-04-modele.js"></script>
+  <script src="assets/js/courses-05-qml.js"></script>
+  <script src="assets/js/courses-06-watki.js"></script>
+  <script src="assets/js/courses-07-siec.js"></script>
+  <script src="assets/js/courses-08-architektura.js"></script>
+  <script src="assets/js/courses-09-wydajnosc.js"></script>
+  <script src="assets/js/courses-10-ninja.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
