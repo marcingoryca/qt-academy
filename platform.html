@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Platforma — SIGNAL</title>
-  <meta name="description" content="Platforma nauki Qt: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku — kod uruchamiasz we własnym Qt Creator.">
+  <meta name="description" content="Platforma nauki Qt: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku lub angielsku — kod uruchamiasz we własnym Qt Creator.">
   <meta name="theme-color" content="#f5f8f6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,30 +19,36 @@
     <aside class="sidebar">
       <a href="index.html" class="logo">
         <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>SIGNAL<small>akademia Qt</small></span>
+        <span>SIGNAL<small data-pl="akademia Qt" data-en="Qt academy">akademia Qt</small></span>
       </a>
 
-      <nav class="side-nav" aria-label="Nawigacja platformy">
+      <nav class="side-nav" aria-label="Nawigacja platformy" data-pl-aria="Nawigacja platformy" data-en-aria="Platform navigation">
         <a class="side-link" href="#/dashboard" data-section="dashboard">
-          <span data-icon="home"></span> Panel nauki
+          <span data-icon="home"></span>
+          <span data-pl="Panel nauki" data-en="Learning panel">Panel nauki</span>
         </a>
         <a class="side-link" href="#/courses" data-section="courses">
-          <span data-icon="book"></span> Katalog kursów
+          <span data-icon="book"></span>
+          <span data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</span>
           <span class="count">10</span>
         </a>
         <a class="side-link" href="#/cheatsheet" data-section="cheatsheet">
-          <span data-icon="list"></span> Ściągawka
+          <span data-icon="list"></span>
+          <span data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</span>
         </a>
         <a class="side-link" href="#/badges" data-section="badges">
-          <span data-icon="award"></span> Odznaki
+          <span data-icon="award"></span>
+          <span data-pl="Odznaki" data-en="Badges">Odznaki</span>
         </a>
 
-        <div class="side-label">Ścieżki</div>
+        <div class="side-label" data-pl="Ścieżki" data-en="Paths">Ścieżki</div>
         <a class="side-path" href="#/path/core">
-          <span class="pip pip--warm" aria-hidden="true"></span> Qt — fundamenty
+          <span class="pip pip--warm" aria-hidden="true"></span>
+          <span data-pl="Qt — fundamenty" data-en="Qt — foundations">Qt — fundamenty</span>
         </a>
         <a class="side-path" href="#/path/advanced">
-          <span class="pip pip--pink" aria-hidden="true"></span> Qt — poziom ninja
+          <span class="pip pip--pink" aria-hidden="true"></span>
+          <span data-pl="Qt — poziom ninja" data-en="Qt — ninja level">Qt — poziom ninja</span>
         </a>
       </nav>
 
@@ -50,22 +56,26 @@
 
       <div class="sidebar-foot">
         <span>SIGNAL v1.0</span>
-        <a href="index.html">Strona główna</a>
+        <a href="index.html" data-pl="Strona główna" data-en="Home page">Strona główna</a>
       </div>
     </aside>
 
     <div class="app-main">
       <header class="topbar">
-        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu">
+        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu" data-pl-aria="Otwórz menu" data-en-aria="Open menu">
           <span data-icon="menu"></span>
         </button>
 
         <div class="crumbs" id="crumbs"></div>
 
         <div class="top-actions">
-          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K">
+          <div class="lang-switch" role="group" aria-label="Język / Language">
+            <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+            <button type="button" data-action="set-lang" data-lang="en">EN</button>
+          </div>
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K" data-pl-aria="Szukaj. Ctrl K" data-en-aria="Search. Ctrl K">
             <span data-icon="search"></span>
-            <span>Szukaj…</span>
+            <span data-pl="Szukaj…" data-en="Search…">Szukaj…</span>
             <span class="kbd">Ctrl K</span>
           </button>
           <span class="xp-pill" id="xpPill"></span>
@@ -77,12 +87,12 @@
 
     <div class="app-overlay" aria-hidden="true"></div>
 
-    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy">
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy" data-pl-aria="Wyszukiwarka platformy" data-en-aria="Platform search">
       <div class="palette-box">
         <div class="palette-input-wrap">
           <span data-icon="search"></span>
-          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, tematu…" autocomplete="off" spellcheck="false" aria-label="Szukaj">
-          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę">esc</button>
+          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, tematu…" data-pl-ph="Szukaj kursu, lekcji, tematu…" data-en-ph="Search courses, lessons, topics…" autocomplete="off" spellcheck="false" aria-label="Szukaj" data-pl-aria="Szukaj" data-en-aria="Search">
+          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę" data-pl-aria="Zamknij wyszukiwarkę" data-en-aria="Close search">esc</button>
         </div>
         <div class="palette-results" id="paletteResults"></div>
       </div>
@@ -93,7 +103,8 @@
 
   <noscript>
     <div style="padding:40px;text-align:center;color:#59617d;font-family:system-ui,sans-serif">
-      Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji i zapisu postępów.
+      <span class="lang-pl" lang="pl">Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji i zapisu postępów.</span>
+      <span class="lang-en" lang="en">This platform requires JavaScript. Enable it in your browser to use the lessons and save your progress.</span>
     </div>
   </noscript>
 

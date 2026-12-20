@@ -3,13 +3,30 @@
    ============================================================ */
 (function () {
   const D = window.QT_DATA;
-  const lessonsLabel = window.VD.lessonsLabel;
-  const coursesLabel = window.VD.coursesLabel;
-  const questionsLabel = window.VD.questionsLabel;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const WI = window.WI;
   const KEY = "signal.v1";
+  const LANG_KEY = "qt-academy-lang";
+
+  let LANG = "pl";
+  try {
+    const asked = new URLSearchParams(location.search).get("lang");
+    LANG = (asked === "en" || asked === "pl")
+      ? asked
+      : (localStorage.getItem(LANG_KEY) === "en" ? "en" : "pl");
+    if (asked === "en" || asked === "pl") localStorage.setItem(LANG_KEY, LANG);
+  } catch (e) { LANG = "pl"; }
+  window.QT_LANG = LANG;
+
+  const L = (pl, en) => (LANG === "en" ? en : pl);
+  const tx = (v) => {
+    if (v && typeof v === "object" && !Array.isArray(v) && "pl" in v) return v[LANG] || v.pl;
+    return v == null ? "" : v;
+  };
+  const lessonsLabel = (n) => window.VD.lessonsLabel(n, LANG);
+  const coursesLabel = (n) => window.VD.coursesLabel(n, LANG);
+  const questionsLabel = (n) => window.VD.questionsLabel(n, LANG);
 
   /* ---------- indeksy ---------- */
   const lessonById = {};
@@ -29,14 +46,26 @@
   D.paths.forEach((path) => { pathById[path.id] = path; });
 
   const LEVELS = [
-    { min: 0, name: "Nowicjusz" },
-    { min: 200, name: "Adept" },
-    { min: 500, name: "Praktyk" },
-    { min: 900, name: "Rzemieślnik" },
-    { min: 1400, name: "Twórca" },
-    { min: 1900, name: "Mistrz" },
-    { min: 2500, name: "Ninja" }
+    { min: 0, pl: "Nowicjusz", en: "Novice" },
+    { min: 200, pl: "Adept", en: "Adept" },
+    { min: 500, pl: "Praktyk", en: "Practitioner" },
+    { min: 900, pl: "Rzemieślnik", en: "Craftsman" },
+    { min: 1400, pl: "Twórca", en: "Creator" },
+    { min: 1900, pl: "Mistrz", en: "Master" },
+    { min: 2500, pl: "Ninja", en: "Ninja" }
   ];
+
+  const LEVEL_FILTERS = [
+    { id: "basics", pl: "Podstawy", en: "Basics" },
+    { id: "basics-plus", pl: "Podstawy+", en: "Basics+" },
+    { id: "intermediate", pl: "Średni", en: "Intermediate" },
+    { id: "advanced", pl: "Zaawansowany", en: "Advanced" }
+  ];
+
+  const levelLabel = (id) => {
+    const found = LEVEL_FILTERS.filter((lv) => lv.id === id)[0];
+    return found ? tx(found) : id;
+  };
 
   /* ---------- stan ---------- */
   let state = {
@@ -133,7 +162,7 @@
     const span = next ? next.min - cur.min : 1;
     return {
       index: i,
-      name: cur.name,
+      name: LANG === "en" ? cur.en : cur.pl,
       min: cur.min,
       next: next ? next.min : null,
       progress: next ? Math.max(0, Math.min(1, (xp - cur.min) / span)) : 1,
@@ -219,11 +248,62 @@
     if (prof) {
       prof.innerHTML =
         '<span class="avatar">Q</span>' +
-        '<span class="who"><strong>Programista</strong><span>' + lvl.name + " · " + xp + ' XP</span></span>' +
+        '<span class="who"><strong>' + L("Programista", "Developer") + '</strong><span>' + lvl.name + " · " + xp + ' XP</span></span>' +
         '<span class="lvl">LVL ' + (lvl.index + 1) + "</span>";
     }
     const catCount = document.querySelector('.side-link[data-section="courses"] .count');
     if (catCount) catCount.textContent = D.courses.length;
+  }
+
+  function applyChromeLang() {
+    document.documentElement.lang = LANG;
+    document.documentElement.dataset.lang = LANG;
+    window.QT_LANG = LANG;
+    $$("[data-pl]").forEach((el) => {
+      el.textContent = LANG === "en" ? (el.dataset.en || el.dataset.pl) : el.dataset.pl;
+    });
+    $$("[data-pl-html]").forEach((el) => {
+      el.innerHTML = LANG === "en" ? (el.dataset.enHtml || el.dataset.plHtml) : el.dataset.plHtml;
+    });
+    $$("[data-pl-ph]").forEach((el) => {
+      el.setAttribute("placeholder", LANG === "en" ? (el.dataset.enPh || el.dataset.plPh) : el.dataset.plPh);
+    });
+    $$("[data-pl-aria]").forEach((el) => {
+      el.setAttribute("aria-label", LANG === "en" ? (el.dataset.enAria || el.dataset.plAria) : el.dataset.plAria);
+    });
+    $$("[data-pl-title]").forEach((el) => {
+      el.setAttribute("title", LANG === "en" ? (el.dataset.enTitle || el.dataset.plTitle) : el.dataset.plTitle);
+    });
+    $$(".lang-switch button").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lang === LANG);
+    });
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", LANG === "en"
+        ? "Learn Qt from the basics to ninja level: QObject, signals and slots, widgets, model/view, QML, threads, networking, architecture and performance. Pure theory, with a PL/EN switch — run the code in your own Qt Creator."
+        : "Naucz się Qt od podstaw do poziomu ninja: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku lub angielsku — kod uruchamiasz we własnym Qt Creator.");
+    }
+    $$('a[href^="index.html"]').forEach((a) => {
+      const hashAt = a.getAttribute("href").indexOf("#");
+      const raw = a.getAttribute("href");
+      const base = (hashAt === -1 ? raw : raw.slice(0, hashAt)).split("?")[0];
+      const hash = hashAt === -1 ? "" : raw.slice(hashAt);
+      a.setAttribute("href", base + "?lang=" + LANG + hash);
+    });
+  }
+
+  function setLang(next) {
+    LANG = next === "en" ? "en" : "pl";
+    window.QT_LANG = LANG;
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { /* ignore */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", LANG);
+      history.replaceState(null, "", url);
+    } catch (e) { /* ignore */ }
+    applyChromeLang();
+    updateChrome();
+    render(true);
   }
 
   function setActiveNav(section) {
@@ -251,10 +331,10 @@
     const afterLevel = levelInfo(computeXP());
     const fresh = D.achievements.filter((a) => afterAch.has(a.id) && !beforeAch.has(a.id));
     fresh.forEach((a, i) => {
-      setTimeout(() => toast("Odznaka: <strong>" + a.title + "</strong>"), 350 + i * 250);
+      setTimeout(() => toast(L("Odznaka: ", "Badge: ") + "<strong>" + esc(tx(a.title)) + "</strong>"), 350 + i * 250);
     });
     if (afterLevel.index > beforeLevel) {
-      setTimeout(() => toast("Nowy poziom: <strong>" + afterLevel.name + "</strong>"), 200);
+      setTimeout(() => toast(L("Nowy poziom: ", "New level: ") + "<strong>" + afterLevel.name + "</strong>"), 200);
     }
   }
 
@@ -276,21 +356,21 @@
           '<span class="art-shape art-shape--one"></span>' +
           '<span class="art-shape art-shape--two"></span>' +
           '<span class="art-stroke"></span>' +
-          '<span class="art-chip chip chip--level">' + course.level + "</span>" +
+          '<span class="art-chip chip chip--level">' + esc(levelLabel(course.level)) + "</span>" +
           '<span class="art-tag">' + tag + " · " + num + "</span>" +
           '<span class="art-index">' + num + "</span>" +
         "</div>" +
         '<div class="course-body">' +
-          "<h3>" + course.title + "</h3>" +
-          "<p>" + course.subtitle + "</p>" +
+          "<h3>" + tx(course.title) + "</h3>" +
+          "<p>" + tx(course.subtitle) + "</p>" +
           '<div class="course-meta">' +
             "<span>" + WI("book") + lessonsLabel(course.lessonOrder.length) + "</span>" +
             "<span>" + WI("clock") + course.hours + " h</span>" +
-            '<span class="course-go">Otwórz ' + WI("arrowRight") + "</span>" +
+            '<span class="course-go">' + L("Otwórz ", "Open ") + WI("arrowRight") + "</span>" +
           "</div>" +
         "</div>" +
         (withProgress
-          ? '<div class="card-progress"><div class="cp-top"><span>Postęp</span><span>' + stats.done + "/" + stats.total + " · " + stats.pct + '%</span></div><div class="progress"><span style="width:' + stats.pct + '%"></span></div></div>'
+          ? '<div class="card-progress"><div class="cp-top"><span>' + L("Postęp", "Progress") + '</span><span>' + stats.done + "/" + stats.total + " · " + stats.pct + '%</span></div><div class="progress"><span style="width:' + stats.pct + '%"></span></div></div>'
           : "") +
       "</a>"
     );
@@ -302,7 +382,7 @@
      DASHBOARD
      ============================================================ */
   function renderDashboard() {
-    setCrumbs([{ label: "Panel nauki" }]);
+    setCrumbs([{ label: L("Panel nauki", "Learning panel") }]);
     const xp = computeXP();
     const lvl = levelInfo(xp);
     const streak = calcStreak();
@@ -318,7 +398,7 @@
     const isTargetDone = isDone(target.id);
 
     const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Dzień dobry" : hour < 18 ? "Dobry dzień" : "Dobry wieczór";
+    const greeting = hour < 12 ? L("Dzień dobry", "Good morning") : hour < 18 ? L("Dobry dzień", "Good afternoon") : L("Dobry wieczór", "Good evening");
 
     const nextInCourses = [];
     D.courses.forEach((c) => {
@@ -344,15 +424,15 @@
     viewEl.innerHTML =
       '<div class="page-head">' +
         '<div>' +
-          '<div class="eyebrow" style="margin-bottom:14px">Twoja pracownia</div>' +
-          "<h1>" + greeting + ', <em>Programisto.</em></h1>' +
+          '<div class="eyebrow" style="margin-bottom:14px">' + L("Twoja pracownia", "Your workshop") + '</div>' +
+          "<h1>" + greeting + ', <em>' + L("Programisto.", "Developer.") + '</em></h1>' +
           '<p>' + (doneCount === 0
-            ? "Zaczynasz od zera — dokładnie tak, jak trzeba. Pierwsza lekcja czeka poniżej."
-            : "Masz " + doneCount + " z " + allLessons.length + " lekcji za sobą. Warsztat nabiera kształtu.") + "</p>" +
+            ? L("Zaczynasz od zera — dokładnie tak, jak trzeba. Pierwsza lekcja czeka poniżej.", "You are starting from zero — exactly as it should be. Your first lesson is waiting below.")
+            : L("Masz " + doneCount + " z " + allLessons.length + " lekcji za sobą. Warsztat nabiera kształtu.", "You have " + doneCount + " of " + allLessons.length + " lessons behind you. Your workshop is taking shape.")) + "</p>" +
         "</div>" +
         '<div class="head-actions">' +
-          '<a class="btn btn--ghost" href="#/courses">Katalog kursów</a>' +
-          '<a class="btn btn--primary" href="#/lesson/' + target.id + '">Kontynuuj naukę ' + WI("arrowRight") + "</a>" +
+          '<a class="btn btn--ghost" href="#/courses">' + L("Katalog kursów", "Course catalog") + '</a>' +
+          '<a class="btn btn--primary" href="#/lesson/' + target.id + '">' + L("Kontynuuj naukę ", "Continue learning ") + WI("arrowRight") + "</a>" +
         "</div>" +
       "</div>" +
 
@@ -361,27 +441,27 @@
           '<div class="continue-card" style="--a:' + targetCourse.palette[0] + ";--b:" + targetCourse.palette[1] + '">' +
             '<div class="cc-art"></div>' +
             '<div class="cc-num">' + courseNumber(targetCourse) + "</div>" +
-            '<div class="cc-top"><span class="chip">' + (isTargetDone ? "Powtórka" : "Kontynuuj naukę") + "</span><span class=\"chip\">" + targetCourse.level + "</span></div>" +
-            "<h2>" + target.title + "</h2>" +
-            "<p>" + target.summary + "</p>" +
+            '<div class="cc-top"><span class="chip">' + (isTargetDone ? L("Powtórka", "Review") : L("Kontynuuj naukę", "Continue learning")) + '</span><span class="chip">' + esc(levelLabel(targetCourse.level)) + "</span></div>" +
+            "<h2>" + tx(target.title) + "</h2>" +
+            "<p>" + tx(target.summary) + "</p>" +
             '<div class="continue-foot">' +
               '<div class="mini-progress">' +
-                '<div class="lbl"><span>' + targetCourse.title + "</span><span>" + targetStats.pct + "%</span></div>" +
+                '<div class="lbl"><span>' + tx(targetCourse.title) + "</span><span>" + targetStats.pct + "%</span></div>" +
                 '<div class="progress"><span style="width:' + targetStats.pct + '%"></span></div>' +
               "</div>" +
-              '<a class="btn btn--primary btn--sm" href="#/lesson/' + target.id + '">' + (isTargetDone ? "Powtórz lekcję" : "Otwórz lekcję") + " " + WI("play") + "</a>" +
+              '<a class="btn btn--primary btn--sm" href="#/lesson/' + target.id + '">' + (isTargetDone ? L("Powtórz lekcję", "Review lesson") : L("Otwórz lekcję", "Open lesson")) + " " + WI("play") + "</a>" +
             "</div>" +
           "</div>" +
 
           '<div class="stat-row">' +
             '<div class="stat-card"><div class="stat-top">' + WI("spark") + "<span>XP</span></div><strong>" + xp + "</strong><small>" + lvl.name + "</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("flame") + "<span>Seria</span></div><strong>" + streak + "</strong><small>" + (streak === 1 ? "dzień z rzędu" : "dni z rzędu") + "</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("book") + "<span>Lekcje</span></div><strong>" + doneCount + "/" + allLessons.length + "</strong><small>ukończone</small></div>" +
-            '<div class="stat-card"><div class="stat-top">' + WI("award") + "<span>Kursy</span></div><strong>" + cc + "/" + D.courses.length + "</strong><small>zaliczone</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("flame") + "<span>" + L("Seria", "Streak") + "</span></div><strong>" + streak + "</strong><small>" + (LANG === "en" ? (streak === 1 ? "day in a row" : "days in a row") : (streak === 1 ? "dzień z rzędu" : "dni z rzędu")) + "</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("book") + "<span>" + L("Lekcje", "Lessons") + "</span></div><strong>" + doneCount + "/" + allLessons.length + "</strong><small>" + L("ukończone", "completed") + "</small></div>" +
+            '<div class="stat-card"><div class="stat-top">' + WI("award") + "<span>" + L("Kursy", "Courses") + "</span></div><strong>" + cc + "/" + D.courses.length + "</strong><small>" + L("zaliczone", "passed") + "</small></div>" +
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Polecane dalej</h3><a class="panel-link" href="#/courses">Cały katalog ' + WI("arrowRight") + "</a></div>" +
+            '<div class="panel-head"><h3>' + L("Polecane dalej", "Recommended next") + '</h3><a class="panel-link" href="#/courses">' + L("Cały katalog ", "Full catalog ") + WI("arrowRight") + "</a></div>" +
             '<div class="panel-body"><div class="recommended-list">' +
               (recommended.length
                 ? recommended.map((lesson) => {
@@ -389,12 +469,12 @@
                     return (
                       '<a class="rec-item" href="#/lesson/' + lesson.id + '">' +
                         '<span class="rec-thumb" style="--a:' + course.palette[0] + ";--b:" + course.palette[1] + '"></span>' +
-                        '<span class="rec-info"><strong>' + lesson.title + "</strong><span>" + course.title + "</span></span>" +
+                        '<span class="rec-info"><strong>' + tx(lesson.title) + "</strong><span>" + tx(course.title) + "</span></span>" +
                         '<span class="rec-time">' + lesson.minutes + " min · +" + lesson.xp + " XP</span>" +
                       "</a>"
                     );
                   }).join("")
-                : '<div class="tool-help" style="padding:12px 0">Wszystkie lekcje ukończone. Czas na powtórki, własne projekty i quizy — wróć do dowolnego kursu.</div>') +
+                : '<div class="tool-help" style="padding:12px 0">' + L("Wszystkie lekcje ukończone. Czas na powtórki, własne projekty i quizy — wróć do dowolnego kursu.", "All lessons completed. Time for review, your own projects and quizzes — revisit any course.") + "</div>") +
             "</div></div>" +
           "</div>" +
         "</div>" +
@@ -409,24 +489,24 @@
                 "</svg>" +
                 '<span class="ring-label">' + (lvl.index + 1) + "</span>" +
               "</div>" +
-              '<div class="level-info"><strong>' + lvl.name + "</strong><span>Poziom " + (lvl.index + 1) + " z " + LEVELS.length + " · " + xp + " XP</span></div>" +
+              '<div class="level-info"><strong>' + lvl.name + "</strong><span>" + L("Poziom ", "Level ") + (lvl.index + 1) + L(" z ", " of ") + LEVELS.length + " · " + xp + " XP</span></div>" +
             "</div>" +
             '<div class="level-bar progress"><span style="width:' + (lvl.progress * 100).toFixed(1) + '%"></span></div>' +
-            '<div class="level-foot"><span>' + (lvl.next ? "Do awansu" : "Maksymalny poziom") + "</span><span>" + (lvl.next ? lvl.toNext + " XP" : "—") + "</span></div>" +
+            '<div class="level-foot"><span>' + (lvl.next ? L("Do awansu", "To next level") : L("Maksymalny poziom", "Maximum level")) + "</span><span>" + (lvl.next ? lvl.toNext + " XP" : "—") + "</span></div>" +
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Twoje ścieżki</h3><a class="panel-link" href="#/courses">Program</a></div>' +
+            '<div class="panel-head"><h3>' + L("Twoje ścieżki", "Your paths") + '</h3><a class="panel-link" href="#/courses">' + L("Program", "Program") + '</a></div>' +
             '<div class="panel-body"><div class="path-progress">' +
               D.paths.map((path) => {
                 const ps = pathStats(path);
                 const nextCourse = nextPathCourse(path);
                 return (
                   '<div class="path-progress-item">' +
-                    '<div class="pp-top"><span class="pp-title"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span>' + path.title + '</span><span class="pp-pct">' + ps.pct + "%</span></div>" +
+                    '<div class="pp-top"><span class="pp-title"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span>' + tx(path.title) + '</span><span class="pp-pct">' + ps.pct + "%</span></div>" +
                     '<div class="progress"><span style="width:' + ps.pct + '%"></span></div>' +
-                    '<div class="pp-sub"><span>' + ps.done + "/" + ps.total + " lekcji</span>" +
-                    '<a href="#/course/' + nextCourse.id + '">' + nextCourse.title + " " + WI("arrowRight") + "</a></div>" +
+                    '<div class="pp-sub"><span>' + ps.done + "/" + ps.total + " " + L("lekcji", "lessons") + "</span>" +
+                    '<a href="#/course/' + nextCourse.id + '">' + tx(nextCourse.title) + " " + WI("arrowRight") + "</a></div>" +
                   "</div>"
                 );
               }).join("") +
@@ -434,10 +514,10 @@
           "</div>" +
 
           '<div class="panel">' +
-            '<div class="panel-head"><h3>Odznaki</h3><a class="panel-link" href="#/badges">' + unlocked.length + "/" + D.achievements.length + "</a></div>" +
+            '<div class="panel-head"><h3>' + L("Odznaki", "Badges") + '</h3><a class="panel-link" href="#/badges">' + unlocked.length + "/" + D.achievements.length + "</a></div>" +
             '<div class="panel-body"><div class="badge-row">' +
               D.achievements.slice(0, 6).map((a) => (
-                '<span class="badge-mini ' + (isUnlocked(a) ? "is-unlocked" : "") + '" title="' + esc(a.title) + '">' + WI(a.icon) + "</span>"
+                '<span class="badge-mini ' + (isUnlocked(a) ? "is-unlocked" : "") + '" title="' + esc(tx(a.title)) + '">' + WI(a.icon) + "</span>"
               )).join("") +
             "</div></div>" +
           "</div>" +
@@ -456,7 +536,7 @@
       if (catalogState.path !== "all" && c.path !== catalogState.path) return false;
       if (catalogState.level !== "all" && c.level !== catalogState.level) return false;
       if (q) {
-        const hay = norm(c.title + " " + c.subtitle + " " + c.description + " " + c.level);
+        const hay = norm(tx(c.title) + " " + tx(c.subtitle) + " " + tx(c.description) + " " + levelLabel(c.level));
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -470,13 +550,13 @@
     if (!body) return;
     const list = filteredCourses();
     const count = document.getElementById("catCount");
-    if (count) count.textContent = list.length + " / " + D.courses.length + " kursów";
+    if (count) count.textContent = list.length + " / " + D.courses.length + " " + L("kursów", "courses");
 
     if (!list.length) {
       body.innerHTML =
         '<div class="empty-state">' + WI("search") +
-          "<h3>Nic nie znaleziono</h3><p>Spróbuj innego hasła lub zmień filtr poziomu.</p>" +
-          '<button class="btn btn--ghost btn--sm" data-action="clear-filters">Wyczyść filtry</button>' +
+          "<h3>" + L("Nic nie znaleziono", "Nothing found") + "</h3><p>" + L("Spróbuj innego hasła lub zmień filtr poziomu.", "Try another phrase or change the level filter.") + "</p>" +
+          '<button class="btn btn--ghost btn--sm" data-action="clear-filters">' + L("Wyczyść filtry", "Clear filters") + "</button>" +
         "</div>";
       return;
     }
@@ -487,7 +567,7 @@
       if (!courses.length) return "";
       return (
         '<div class="catalog-section">' +
-          '<div class="catalog-section-head"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span><h2>' + path.title + '</h2><span class="line"></span><span class="n">' + coursesLabel(courses.length) + "</span></div>" +
+          '<div class="catalog-section-head"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span><h2>' + tx(path.title) + '</h2><span class="line"></span><span class="n">' + coursesLabel(courses.length) + "</span></div>" +
           '<div class="course-grid">' + courses.map((c) => courseCard(c, true)).join("") + "</div>" +
         "</div>"
       );
@@ -495,24 +575,23 @@
   }
 
   function renderCatalog() {
-    setCrumbs([{ label: "Katalog kursów" }]);
-    const levels = ["Podstawy", "Podstawy+", "Średni", "Zaawansowany"];
+    setCrumbs([{ label: L("Katalog kursów", "Course catalog") }]);
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Program</div>" +
-        "<h1>Katalog <em>kursów.</em></h1>" +
-        "<p>Dziesięć kursów w dwóch ścieżkach. Możesz zacząć od fundamentów albo wejść od razu w temat, który jest Ci potrzebny.</p></div>" +
+        '<div><div class="eyebrow" style="margin-bottom:14px">' + L("Program", "Program") + '</div>' +
+        "<h1>" + L("Katalog <em>kursów.</em>", "Course <em>catalog.</em>") + "</h1>" +
+        "<p>" + L("Dziesięć kursów w dwóch ścieżkach. Możesz zacząć od fundamentów albo wejść od razu w temat, który jest Ci potrzebny.", "Ten courses across two paths. Start with the foundations or jump straight into the topic you need.") + "</p></div>" +
       "</div>" +
       '<div class="catalog-toolbar">' +
         '<div class="filter-group" data-filter="path">' +
-          '<button class="filter-btn ' + (catalogState.path === "all" ? "is-active" : "") + '" data-path="all">Wszystkie</button>' +
-          D.paths.map((p) => '<button class="filter-btn ' + (catalogState.path === p.id ? "is-active" : "") + '" data-path="' + p.id + '">' + p.title + "</button>").join("") +
+          '<button class="filter-btn ' + (catalogState.path === "all" ? "is-active" : "") + '" data-path="all">' + L("Wszystkie", "All") + "</button>" +
+          D.paths.map((p) => '<button class="filter-btn ' + (catalogState.path === p.id ? "is-active" : "") + '" data-path="' + p.id + '">' + tx(p.title) + "</button>").join("") +
         "</div>" +
         '<div class="filter-group">' +
-          '<button class="filter-btn ' + (catalogState.level === "all" ? "is-active" : "") + '" data-level="all">Każdy poziom</button>' +
-          levels.map((lv) => '<button class="filter-btn ' + (catalogState.level === lv ? "is-active" : "") + '" data-level="' + lv + '">' + lv + "</button>").join("") +
+          '<button class="filter-btn ' + (catalogState.level === "all" ? "is-active" : "") + '" data-level="all">' + L("Każdy poziom", "Any level") + "</button>" +
+          LEVEL_FILTERS.map((lv) => '<button class="filter-btn ' + (catalogState.level === lv.id ? "is-active" : "") + '" data-level="' + lv.id + '">' + tx(lv) + "</button>").join("") +
         "</div>" +
-        '<input class="catalog-search" type="search" placeholder="Szukaj kursu…" value="' + esc(catalogState.q) + '" aria-label="Szukaj kursu">' +
+        '<input class="catalog-search" type="search" placeholder="' + L("Szukaj kursu…", "Search courses…") + '" value="' + esc(catalogState.q) + '" aria-label="' + L("Szukaj kursu", "Search courses") + '">' +
         '<span class="result-count" id="catCount"></span>' +
       "</div>" +
       '<div id="catalogBody"></div>';
@@ -547,23 +626,23 @@
     if (!path) return renderNotFound();
     const ps = pathStats(path);
     const courses = path.courses.map((id) => courseById[id]).filter(Boolean);
-    setCrumbs([{ label: "Katalog", href: "#/courses" }, { label: path.title }]);
+    setCrumbs([{ label: L("Katalog", "Catalog"), href: "#/courses" }, { label: tx(path.title) }]);
     const nextCourse = courses.filter((c) => courseStats(c).done < c.lessonOrder.length)[0] || courses[0];
     const nextLesson = nextCourse.lessonOrder.filter((l) => !isDone(l.id))[0] || nextCourse.lessonOrder[0];
 
     viewEl.innerHTML =
       '<div class="course-hero" style="--a:' + (path.id === "advanced" ? "#8b5cf6" : "#ec4899") + ";--b:" + (path.id === "advanced" ? "#6366f1" : "#0ea5e9") + '">' +
-        '<div class="ch-eyebrow"><span class="chip">' + path.label + '</span><span class="chip chip--level">' + coursesLabel(courses.length) + "</span></div>" +
-        "<h1>" + path.title + ' <em style="font-style:italic;color:var(--warm)">— ścieżka</em></h1>' +
-        "<p>" + path.description + "</p>" +
-        '<div class="ch-meta"><span>' + WI("book") + lessonsLabel(ps.total) + '</span><span>' + WI("clock") + " ok. " + Math.round(courses.reduce((s, c) => s + c.hours, 0)) + ' h</span><span>' + WI("target") + ps.pct + "% ukończone</span></div>" +
-        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (ps.done ? "Kontynuuj ścieżkę" : "Zacznij ścieżkę") + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/courses">Wszystkie kursy</a></div>' +
+        '<div class="ch-eyebrow"><span class="chip">' + tx(path.label) + '</span><span class="chip chip--level">' + coursesLabel(courses.length) + "</span></div>" +
+        "<h1>" + tx(path.title) + ' <em style="font-style:italic;color:var(--warm)">— ' + L("ścieżka", "path") + "</em></h1>" +
+        "<p>" + tx(path.description) + "</p>" +
+        '<div class="ch-meta"><span>' + WI("book") + lessonsLabel(ps.total) + '</span><span>' + WI("clock") + " " + L("ok. ", "approx. ") + Math.round(courses.reduce((s, c) => s + c.hours, 0)) + ' h</span><span>' + WI("target") + ps.pct + "% " + L("ukończone", "completed") + "</span></div>" +
+        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (ps.done ? L("Kontynuuj ścieżkę", "Continue path") : L("Zacznij ścieżkę", "Start path")) + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/courses">' + L("Wszystkie kursy", "All courses") + "</a></div>" +
       "</div>" +
       '<div class="outcomes-grid">' +
-        '<div class="outcome">' + WI("check") + "<span>" + ps.done + " z " + ps.total + " lekcji ukończonych</span></div>" +
-        '<div class="outcome">' + WI("check") + "<span>Następny krok: " + nextCourse.title + "</span></div>" +
+        '<div class="outcome">' + WI("check") + "<span>" + ps.done + L(" z ", " of ") + ps.total + L(" lekcji ukończonych", " lessons completed") + "</span></div>" +
+        '<div class="outcome">' + WI("check") + "<span>" + L("Następny krok: ", "Next step: ") + tx(nextCourse.title) + "</span></div>" +
       "</div>" +
-      '<div class="catalog-section-head" style="margin-top:30px"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span><h2>Kursy w ścieżce</h2><span class="line"></span></div>' +
+      '<div class="catalog-section-head" style="margin-top:30px"><span class="pip ' + (path.id === "core" ? "pip--warm" : "") + '"></span><h2>' + L("Kursy w ścieżce", "Courses in this path") + '</h2><span class="line"></span></div>' +
       '<div class="course-grid">' + courses.map((c) => courseCard(c, true)).join("") + "</div>";
   }
 
@@ -577,37 +656,37 @@
     const best = state.quizzes[course.id];
     const path = pathById[course.path];
     const nextLesson = course.lessonOrder.filter((l) => !isDone(l.id))[0] || course.lessonOrder[0];
-    setCrumbs([{ label: "Katalog", href: "#/courses" }, { label: course.title }]);
-    document.title = course.title + " — SIGNAL";
+    setCrumbs([{ label: L("Katalog", "Catalog"), href: "#/courses" }, { label: tx(course.title) }]);
+    document.title = tx(course.title) + " — SIGNAL";
 
     viewEl.innerHTML =
       '<div class="course-hero" style="--a:' + course.palette[0] + ";--b:" + course.palette[1] + '">' +
-        '<div class="course-status"><div class="cs-num"><strong>' + stats.pct + '%</strong>' + stats.done + " / " + stats.total + " lekcji" + '</div><div class="progress" style="width:120px"><span style="width:' + stats.pct + '%"></span></div></div>' +
-        '<div class="ch-eyebrow"><span class="chip">' + path.title + '</span><span class="chip chip--level">' + course.level + '</span><span class="chip">' + lessonsLabel(course.lessonOrder.length) + "</span></div>" +
-        "<h1>" + course.title + "</h1>" +
-        "<p>" + course.description + "</p>" +
+        '<div class="course-status"><div class="cs-num"><strong>' + stats.pct + '%</strong>' + stats.done + " / " + stats.total + " " + L("lekcji", "lessons") + '</div><div class="progress" style="width:120px"><span style="width:' + stats.pct + '%"></span></div></div>' +
+        '<div class="ch-eyebrow"><span class="chip">' + tx(path.title) + '</span><span class="chip chip--level">' + esc(levelLabel(course.level)) + '</span><span class="chip">' + lessonsLabel(course.lessonOrder.length) + "</span></div>" +
+        "<h1>" + tx(course.title) + "</h1>" +
+        "<p>" + tx(course.description) + "</p>" +
         '<div class="ch-meta"><span>' + WI("clock") + " " + course.hours + " h</span><span>" + WI("book") + " " + lessonsLabel(course.lessonOrder.length) + '</span><span>' + WI("spark") + " " + course.lessonOrder.reduce((s, l) => s + l.xp, 0) + ' XP</span></div>' +
-        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (stats.done === 0 ? "Zacznij kurs" : stats.done === stats.total ? "Powtórz kurs" : "Kontynuuj kurs") + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/quiz/' + course.id + '">' + (best ? "Popraw quiz" : "Rozwiąż quiz") + "</a></div>" +
+        '<div class="ch-actions"><a class="btn btn--primary" href="#/lesson/' + nextLesson.id + '">' + (stats.done === 0 ? L("Zacznij kurs", "Start course") : stats.done === stats.total ? L("Powtórz kurs", "Review course") : L("Kontynuuj kurs", "Continue course")) + " " + WI("arrowRight") + '</a><a class="btn btn--ghost" href="#/quiz/' + course.id + '">' + (best ? L("Popraw quiz", "Retake quiz") : L("Rozwiąż quiz", "Take quiz")) + "</a></div>" +
       "</div>" +
 
       '<div class="outcomes-grid">' +
-        course.outcomes.map((o) => '<div class="outcome">' + WI("check") + "<span>" + o + "</span></div>").join("") +
+        course.outcomes.map((o) => '<div class="outcome">' + WI("check") + "<span>" + tx(o) + "</span></div>").join("") +
       "</div>" +
 
       '<div class="module-list">' +
         course.modules.map((mod, mi) => (
           '<div class="module">' +
-            '<div class="module-head"><span class="mod-num">' + pad2(mi + 1) + '</span><h2>' + mod.title + '</h2><span class="mod-meta">' + lessonsLabel(mod.lessons.length) + "</span></div>" +
+            '<div class="module-head"><span class="mod-num">' + pad2(mi + 1) + '</span><h2>' + tx(mod.title) + '</h2><span class="mod-meta">' + lessonsLabel(mod.lessons.length) + "</span></div>" +
             mod.lessons.map((lesson, li) => {
               const done = isDone(lesson.id);
               const current = state.lastLesson === lesson.id;
               return (
                 '<div class="lesson-row ' + (done ? "is-done " : "") + (current ? "is-current" : "") + '">' +
-                  '<button class="lesson-check ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '" aria-label="' + (done ? "Oznacz jako nieukończoną" : "Oznacz jako ukończoną") + '">' + WI("check") + "</button>" +
+                  '<button class="lesson-check ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '" aria-label="' + (done ? L("Oznacz jako nieukończoną", "Mark as incomplete") : L("Oznacz jako ukończoną", "Mark as complete")) + '">' + WI("check") + "</button>" +
                   '<span class="lr-num">' + pad2(li + 1) + "</span>" +
-                  '<a class="lr-title" href="#/lesson/' + lesson.id + '"><strong>' + lesson.title + "</strong><span>" + lesson.summary + "</span></a>" +
+                  '<a class="lr-title" href="#/lesson/' + lesson.id + '"><strong>' + tx(lesson.title) + "</strong><span>" + tx(lesson.summary) + "</span></a>" +
                   '<span class="lr-time">' + lesson.minutes + " min</span>" +
-                  '<a class="lr-play" href="#/lesson/' + lesson.id + '" aria-label="Otwórz lekcję">' + WI("play") + "</a>" +
+                  '<a class="lr-play" href="#/lesson/' + lesson.id + '" aria-label="' + L("Otwórz lekcję", "Open lesson") + '">' + WI("play") + "</a>" +
                 "</div>"
               );
             }).join("") +
@@ -617,8 +696,8 @@
 
       '<div class="quiz-banner">' +
         '<div class="qb-icon">' + WI("target") + "</div>" +
-        '<div class="qb-info"><strong>' + course.quiz.title + "</strong><span>" + questionsLabel(course.quiz.questions.length) + " · sprawdź, co zostało w głowie" + (best ? ' · <span class="qb-score">najlepszy wynik ' + best.correct + "/" + best.total + "</span>" : "") + "</span></div>" +
-        '<a class="btn btn--ghost btn--sm" href="#/quiz/' + course.id + '">' + (best ? "Popraw wynik" : "Zacznij quiz") + " " + WI("arrowRight") + "</a>" +
+        '<div class="qb-info"><strong>' + tx(course.quiz.title) + "</strong><span>" + questionsLabel(course.quiz.questions.length) + " · " + L("sprawdź, co zostało w głowie", "check what stuck") + (best ? ' · <span class="qb-score">' + L("najlepszy wynik ", "best score ") + best.correct + "/" + best.total + "</span>" : "") + "</span></div>" +
+        '<a class="btn btn--ghost btn--sm" href="#/quiz/' + course.id + '">' + (best ? L("Popraw wynik", "Improve score") : L("Zacznij quiz", "Start quiz")) + " " + WI("arrowRight") + "</a>" +
       "</div>";
   }
 
@@ -642,36 +721,36 @@
 
   function renderBlock(b) {
     switch (b.type) {
-      case "lead": return '<p class="lead">' + b.text + "</p>";
-      case "h": return "<h2>" + b.text + "</h2>";
-      case "p": return "<p>" + b.text + "</p>";
+      case "lead": return '<p class="lead">' + tx(b.text) + "</p>";
+      case "h": return "<h2>" + tx(b.text) + "</h2>";
+      case "p": return "<p>" + tx(b.text) + "</p>";
       case "list":
-        return '<ul class="clean-list">' + b.items.map((i) => "<li>" + i + "</li>").join("") + "</ul>";
+        return '<ul class="clean-list">' + b.items.map((i) => "<li>" + tx(i) + "</li>").join("") + "</ul>";
       case "steps":
-        return '<ol class="step-list">' + b.items.map((i) => "<li>" + i + "</li>").join("") + "</ol>";
-      case "tip": return callout("tip", "bulb", b.title || "Pro tip", b.text);
-      case "warn": return callout("warn", "alert", "Częsty błąd", b.text);
-      case "note": return callout("note", "info", b.title || "Warto wiedzieć", b.text);
+        return '<ol class="step-list">' + b.items.map((i) => "<li>" + tx(i) + "</li>").join("") + "</ol>";
+      case "tip": return callout("tip", "bulb", tx(b.title) || L("Pro tip", "Pro tip"), tx(b.text));
+      case "warn": return callout("warn", "alert", L("Częsty błąd", "Common mistake"), tx(b.text));
+      case "note": return callout("note", "info", tx(b.title) || L("Warto wiedzieć", "Good to know"), tx(b.text));
       case "keys":
         return '<div class="shortcut-table">' + b.items.map((item) => (
-          '<div class="shortcut-row"><span>' + item[1] + '</span><div class="keys">' + renderKeys(item[0]) + "</div></div>"
+          '<div class="shortcut-row"><span>' + tx(item[1]) + '</span><div class="keys">' + renderKeys(item[0]) + "</div></div>"
         )).join("") + "</div>";
       case "quote":
-        return "<blockquote>" + b.text + (b.author ? "<cite>" + b.author + "</cite>" : "") + "</blockquote>";
+        return "<blockquote>" + tx(b.text) + (b.author ? "<cite>" + tx(b.author) + "</cite>" : "") + "</blockquote>";
       case "code":
         return (
           '<figure class="code-block">' +
-            '<figcaption><span class="cb-lang">' + esc(b.lang || "C++") + "</span><span class=\"cb-label\">" + esc(b.label || "") + "</span></figcaption>" +
+            '<figcaption><span class="cb-lang">' + esc(b.lang || "C++") + "</span><span class=\"cb-label\">" + esc(tx(b.label) || "") + "</span></figcaption>" +
             "<pre><code>" + esc(b.text) + "</code></pre>" +
           "</figure>"
         );
       case "exercise":
         return (
           '<div class="exercise-box">' +
-            '<div class="ex-top"><span class="ex-badge">Ćwiczenie</span><span class="ex-badge" style="color:var(--warm);border-color:rgba(245,158,74,.3)">Qt Creator</span></div>' +
-            "<h3>" + b.title + "</h3>" +
-            "<p>" + b.text + "</p>" +
-            (b.checklist && b.checklist.length ? '<ul class="exercise-list">' + b.checklist.map((c) => '<li><span class="box"></span><span>' + c + "</span></li>").join("") + "</ul>" : "") +
+            '<div class="ex-top"><span class="ex-badge">' + L("Ćwiczenie", "Exercise") + '</span><span class="ex-badge" style="color:var(--warm);border-color:rgba(245,158,74,.3)">Qt Creator</span></div>' +
+            "<h3>" + tx(b.title) + "</h3>" +
+            "<p>" + tx(b.text) + "</p>" +
+            (b.checklist && b.checklist.length ? '<ul class="exercise-list">' + b.checklist.map((c) => '<li><span class="box"></span><span>' + tx(c) + "</span></li>").join("") + "</ul>" : "") +
           "</div>"
         );
       default:
@@ -689,7 +768,7 @@
     const next = ci < course.lessonOrder.length - 1 ? course.lessonOrder[ci + 1] : null;
     const done = isDone(lesson.id);
     const stats = courseStats(course);
-    let moduleTitle = "";
+    let moduleTitle = null;
     course.modules.forEach((m) => {
       if (m.lessons.some((l) => l.id === lesson.id)) moduleTitle = m.title;
     });
@@ -700,46 +779,46 @@
     }
 
     setCrumbs([
-      { label: "Katalog", href: "#/courses" },
-      { label: course.title, href: "#/course/" + course.id },
-      { label: lesson.title }
+      { label: L("Katalog", "Catalog"), href: "#/courses" },
+      { label: tx(course.title), href: "#/course/" + course.id },
+      { label: tx(lesson.title) }
     ]);
-    document.title = lesson.title + " — SIGNAL";
+    document.title = tx(lesson.title) + " — SIGNAL";
 
     viewEl.innerHTML =
       '<div class="lesson-shell">' +
         '<div class="lesson-main">' +
-          '<div class="lesson-crumbs"><a href="#/courses">Katalog</a><span>/</span><a href="#/course/' + course.id + '">' + course.title + "</a><span>/</span><span>" + moduleTitle + "</span></div>" +
+          '<div class="lesson-crumbs"><a href="#/courses">' + L("Katalog", "Catalog") + '</a><span>/</span><a href="#/course/' + course.id + '">' + tx(course.title) + "</a><span>/</span><span>" + tx(moduleTitle) + "</span></div>" +
           '<div class="lesson-header">' +
-            "<h1>" + lesson.title + "</h1>" +
-            '<p class="lesson-sub">' + lesson.summary + "</p>" +
-            '<div class="lesson-meta"><span>' + WI("clock") + lesson.minutes + ' min</span><span>' + WI("spark") + "+" + lesson.xp + ' XP</span><span>' + WI("target") + course.level + "</span></div>" +
+            "<h1>" + tx(lesson.title) + "</h1>" +
+            '<p class="lesson-sub">' + tx(lesson.summary) + "</p>" +
+            '<div class="lesson-meta"><span>' + WI("clock") + lesson.minutes + ' min</span><span>' + WI("spark") + "+" + lesson.xp + ' XP</span><span>' + WI("target") + esc(levelLabel(course.level)) + "</span></div>" +
           "</div>" +
           '<div class="lesson-body">' + lesson.blocks.map(renderBlock).join("") + "</div>" +
           '<div class="lesson-footer">' +
             '<div class="lesson-nav">' +
-              (prev ? '<a href="#/lesson/' + prev.id + '">' + WI("arrowLeft") + " Poprzednia</a>" : "") +
-              (next ? '<a href="#/lesson/' + next.id + '">Następna ' + WI("arrowRight") + "</a>" : "") +
+              (prev ? '<a href="#/lesson/' + prev.id + '">' + WI("arrowLeft") + " " + L("Poprzednia", "Previous") + "</a>" : "") +
+              (next ? '<a href="#/lesson/' + next.id + '">' + L("Następna ", "Next ") + WI("arrowRight") + "</a>" : "") +
             "</div>" +
-            '<button class="btn btn--primary complete-btn ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '">' + (done ? WI("check") + " Ukończona" : "Oznacz jako ukończoną") + "</button>" +
+            '<button class="btn btn--primary complete-btn ' + (done ? "is-done" : "") + '" data-action="toggle-lesson" data-lesson="' + lesson.id + '">' + (done ? WI("check") + " " + L("Ukończona", "Completed") : L("Oznacz jako ukończoną", "Mark as complete")) + "</button>" +
           "</div>" +
         "</div>" +
 
         '<aside class="lesson-aside">' +
           '<div class="aside-card">' +
-            '<div class="ac-head"><span>Kurs</span><strong>' + stats.done + "/" + stats.total + "</strong></div>" +
+            '<div class="ac-head"><span>' + L("Kurs", "Course") + '</span><strong>' + stats.done + "/" + stats.total + "</strong></div>" +
             '<div class="aside-lessons">' +
               course.lessonOrder.map((l, i) => (
-                '<a class="aside-lesson ' + (l.id === lesson.id ? "is-active " : "") + ' ' + (isDone(l.id) ? "is-done" : "") + '" href="#/lesson/' + l.id + '">' +
-                  '<span class="al-num">' + pad2(i + 1) + '</span><span class="al-dot"></span><span class="al-title">' + l.title + '</span><span class="al-xp">' + l.minutes + " min</span>" +
+                '<a class="aside-lesson ' + (l.id === lesson.id ? "is-active " : "") + " " + (isDone(l.id) ? "is-done" : "") + '" href="#/lesson/' + l.id + '">' +
+                  '<span class="al-num">' + pad2(i + 1) + '</span><span class="al-dot"></span><span class="al-title">' + tx(l.title) + '</span><span class="al-xp">' + l.minutes + " min</span>" +
                 "</a>"
               )).join("") +
             "</div>" +
           "</div>" +
           '<div class="aside-card notes-card">' +
-            '<div class="ac-head"><span>Twoje notatki</span><strong>lokalnie</strong></div>' +
-            '<textarea data-role="notes" placeholder="Zapisuj skróty, ustawienia, własne wnioski…">' + esc(state.notes[lesson.id] || "") + "</textarea>" +
-            '<div class="notes-status"><span>Zapis automatyczny</span><span class="saved" data-role="saved">Zapisano</span></div>' +
+            '<div class="ac-head"><span>' + L("Twoje notatki", "Your notes") + '</span><strong>' + L("lokalnie", "local") + '</strong></div>' +
+            '<textarea data-role="notes" placeholder="' + L("Zapisuj skróty, ustawienia, własne wnioski…", "Save shortcuts, settings and your own takeaways…") + '">' + esc(state.notes[lesson.id] || "") + "</textarea>" +
+            '<div class="notes-status"><span>' + L("Zapis automatyczny", "Autosave") + '</span><span class="saved" data-role="saved">' + L("Zapisano", "Saved") + "</span></div>" +
           "</div>" +
         "</aside>" +
       "</div>";
@@ -774,10 +853,10 @@
   let lastQuizAttempt = null;
 
   function quizResultLabel(pct) {
-    if (pct === 100) return "Bezbłędnie. Ten materiał masz w palcach.";
-    if (pct >= 75) return "Dobra robota. Zostało kilka drobnych luk.";
-    if (pct >= 50) return "Podstawa jest. Wróć do tematów, które sprawiły trudność.";
-    return "Spokojnie — to dopiero początek. Przeczytaj lekcje jeszcze raz i spróbuj ponownie.";
+    if (pct === 100) return L("Bezbłędnie. Ten materiał masz w palcach.", "Flawless. You know this material inside out.");
+    if (pct >= 75) return L("Dobra robota. Zostało kilka drobnych luk.", "Good work. Just a few small gaps left.");
+    if (pct >= 50) return L("Podstawa jest. Wróć do tematów, które sprawiły trudność.", "The basics are there. Revisit the topics that gave you trouble.");
+    return L("Spokojnie — to dopiero początek. Przeczytaj lekcje jeszcze raz i spróbuj ponownie.", "Easy — this is just the beginning. Read the lessons again and try once more.");
   }
 
   function renderQuiz(param) {
@@ -786,11 +865,11 @@
     const quiz = course.quiz;
     const answered = lastQuizAttempt && lastQuizAttempt.courseId === course.id;
     setCrumbs([
-      { label: "Katalog", href: "#/courses" },
-      { label: course.title, href: "#/course/" + course.id },
+      { label: L("Katalog", "Catalog"), href: "#/courses" },
+      { label: tx(course.title), href: "#/course/" + course.id },
       { label: "Quiz" }
     ]);
-    document.title = "Quiz — " + course.title + " — SIGNAL";
+    document.title = "Quiz — " + tx(course.title) + " — SIGNAL";
 
     if (answered) {
       const answers = lastQuizAttempt.answers;
@@ -801,33 +880,33 @@
 
       viewEl.innerHTML =
         '<div class="quiz-shell">' +
-          '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + course.title + '</a><span>/</span><span>Wynik quizu</span></div>' +
+          '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + tx(course.title) + '</a><span>/</span><span>' + L("Wynik quizu", "Quiz result") + '</span></div>' +
           '<div class="quiz-result">' +
-            '<div class="eyebrow" style="justify-content:center;margin-bottom:18px">' + quiz.title + "</div>" +
+            '<div class="eyebrow" style="justify-content:center;margin-bottom:18px">' + tx(quiz.title) + "</div>" +
             '<div class="qr-score">' + correct + "<span>/" + quiz.questions.length + "</span></div>" +
-            "<h2>" + (pct >= 75 ? "Mocny wynik." : pct >= 50 ? "Jest dobrze." : "Jeszcze raz.") + "</h2>" +
-            "<p>" + quizResultLabel(pct) + " Najlepszy wynik: " + (best ? best.correct + "/" + best.total : correct + "/" + quiz.questions.length) + " · +" + correct * 15 + " XP w tej próbie.</p>" +
+            "<h2>" + (pct >= 75 ? L("Mocny wynik.", "Strong result.") : pct >= 50 ? L("Jest dobrze.", "Nicely done.") : L("Jeszcze raz.", "One more time.")) + "</h2>" +
+            "<p>" + quizResultLabel(pct) + " " + L("Najlepszy wynik: ", "Best score: ") + (best ? best.correct + "/" + best.total : correct + "/" + quiz.questions.length) + " · +" + correct * 15 + " " + L("XP w tej próbie.", "XP in this attempt.") + "</p>" +
             '<div class="qr-actions">' +
-              '<button class="btn btn--primary" data-action="quiz-retry">Spróbuj ponownie</button>' +
-              '<a class="btn btn--ghost" href="#/course/' + course.id + '">Wróć do kursu</a>' +
+              '<button class="btn btn--primary" data-action="quiz-retry">' + L("Spróbuj ponownie", "Try again") + "</button>" +
+              '<a class="btn btn--ghost" href="#/course/' + course.id + '">' + L("Wróć do kursu", "Back to course") + "</a>" +
             "</div>" +
           "</div>" +
-          '<div style="margin-top:28px"><div class="catalog-section-head"><h2>Przegląd odpowiedzi</h2><span class="line"></span><span class="n">' + correct + " / " + quiz.questions.length + "</span></div>" +
+          '<div style="margin-top:28px"><div class="catalog-section-head"><h2>' + L("Przegląd odpowiedzi", "Answer review") + '</h2><span class="line"></span><span class="n">' + correct + " / " + quiz.questions.length + "</span></div>" +
             quiz.questions.map((q, qi) => {
               const chosen = answers[qi];
               return (
                 '<div class="quiz-question">' +
-                  '<div class="qq-num">Pytanie ' + pad2(qi + 1) + " · " + (chosen === q.answer ? '<span style="color:var(--mint)">poprawna</span>' : '<span style="color:var(--red)">błędna</span>') + "</div>" +
-                  "<h2>" + q.q + "</h2>" +
+                  '<div class="qq-num">' + L("Pytanie ", "Question ") + pad2(qi + 1) + " · " + (chosen === q.answer ? '<span style="color:var(--mint)">' + L("poprawna", "correct") + '</span>' : '<span style="color:var(--red)">' + L("błędna", "incorrect") + '</span>') + "</div>" +
+                  "<h2>" + tx(q.q) + "</h2>" +
                   '<div class="quiz-options">' +
                     q.options.map((opt, oi) => {
                       let cls = "";
                       if (oi === q.answer) cls = "is-correct";
                       else if (oi === chosen) cls = "is-wrong";
-                      return '<div class="quiz-option ' + cls + '"><span class="qo-mark">' + String.fromCharCode(65 + oi) + "</span><span>" + opt + "</span></div>";
+                      return '<div class="quiz-option ' + cls + '"><span class="qo-mark">' + String.fromCharCode(65 + oi) + "</span><span>" + tx(opt) + "</span></div>";
                     }).join("") +
                   "</div>" +
-                  '<div class="quiz-explain"><strong>Dlaczego:</strong> ' + q.explain + "</div>" +
+                  '<div class="quiz-explain"><strong>' + L("Dlaczego:", "Why:") + '</strong> ' + tx(q.explain) + "</div>" +
                 "</div>"
               );
             }).join("") +
@@ -838,28 +917,28 @@
 
     viewEl.innerHTML =
       '<div class="quiz-shell">' +
-        '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + course.title + '</a><span>/</span><span>Quiz</span></div>' +
+        '<div class="lesson-crumbs"><a href="#/course/' + course.id + '">' + tx(course.title) + '</a><span>/</span><span>Quiz</span></div>' +
         '<div class="page-head" style="margin-bottom:20px">' +
-          '<div><div class="eyebrow" style="margin-bottom:12px">Sprawdzenie wiedzy</div>' +
-          "<h1>" + quiz.title + "</h1>" +
-          "<p>" + questionsLabel(quiz.questions.length) + " · jedna poprawna odpowiedź · bez limitu czasu. Możesz wracać do quizu wielokrotnie.</p></div>" +
+          '<div><div class="eyebrow" style="margin-bottom:12px">' + L("Sprawdzenie wiedzy", "Knowledge check") + '</div>' +
+          "<h1>" + tx(quiz.title) + "</h1>" +
+          "<p>" + questionsLabel(quiz.questions.length) + " · " + L("jedna poprawna odpowiedź · bez limitu czasu. Możesz wracać do quizu wielokrotnie.", "one correct answer · no time limit. You can retake the quiz as often as you like.") + "</p></div>" +
         "</div>" +
         '<div class="quiz-progress-bar"><span data-role="qbar" style="width:0%"></span></div>' +
         '<form id="quizForm" data-course="' + course.id + '">' +
           quiz.questions.map((q, qi) => (
             '<div class="quiz-question">' +
-              '<div class="qq-num">Pytanie ' + pad2(qi + 1) + " z " + pad2(quiz.questions.length) + "</div>" +
-              "<h2>" + q.q + "</h2>" +
+              '<div class="qq-num">' + L("Pytanie ", "Question ") + pad2(qi + 1) + L(" z ", " of ") + pad2(quiz.questions.length) + "</div>" +
+              "<h2>" + tx(q.q) + "</h2>" +
               '<div class="quiz-options">' +
                 q.options.map((opt, oi) => (
-                  '<label class="quiz-option"><input type="radio" name="q' + qi + '" value="' + oi + '"><span class="qo-mark">' + String.fromCharCode(65 + oi) + "</span><span>" + opt + "</span></label>"
+                  '<label class="quiz-option"><input type="radio" name="q' + qi + '" value="' + oi + '"><span class="qo-mark">' + String.fromCharCode(65 + oi) + "</span><span>" + tx(opt) + "</span></label>"
                 )).join("") +
               "</div>" +
             "</div>"
           )).join("") +
           '<div class="quiz-actions">' +
-            '<span class="qa-count" data-role="qcount">0 / ' + quiz.questions.length + " odpowiedzi</span>" +
-            '<button type="submit" class="btn btn--primary">Sprawdź odpowiedzi ' + WI("arrowRight") + "</button>" +
+            '<span class="qa-count" data-role="qcount">0 / ' + quiz.questions.length + " " + L("odpowiedzi", "answered") + "</span>" +
+            '<button type="submit" class="btn btn--primary">' + L("Sprawdź odpowiedzi ", "Check answers ") + WI("arrowRight") + "</button>" +
           "</div>" +
         "</form>" +
       "</div>";
@@ -870,7 +949,7 @@
     form.addEventListener("change", () => {
       const n = quiz.questions.filter((_, i) => form.querySelector('input[name="q' + i + '"]:checked')).length;
       bar.style.width = Math.round((n / quiz.questions.length) * 100) + "%";
-      count.textContent = n + " / " + quiz.questions.length + " odpowiedzi";
+      count.textContent = n + " / " + quiz.questions.length + " " + L("odpowiedzi", "answered");
     });
 
     form.addEventListener("submit", (e) => {
@@ -882,7 +961,7 @@
       });
       const missing = answers.indexOf(null);
       if (missing !== -1) {
-        toast("Odpowiedz na wszystkie pytania.");
+        toast(L("Odpowiedz na wszystkie pytania.", "Answer every question."));
         const target = form.querySelectorAll(".quiz-question")[missing];
         if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
@@ -902,7 +981,7 @@
       saveState();
       updateChrome();
       celebrate(beforeAch, beforeLvl);
-      toast("Quiz ukończony · " + correct + "/" + quiz.questions.length + " · +" + correct * 15 + " XP");
+      toast(L("Quiz ukończony · ", "Quiz completed · ") + correct + "/" + quiz.questions.length + " · +" + correct * 15 + " XP");
       lastQuizAttempt = { courseId: course.id, answers: answers };
       renderQuiz(course.id);
       window.scrollTo(0, 0);
@@ -913,83 +992,83 @@
      ŚCIĄGAWKA
      ============================================================ */
   function renderCheatsheet() {
-    setCrumbs([{ label: "Ściągawka" }]);
+    setCrumbs([{ label: L("Ściągawka", "Cheat sheet") }]);
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Referencja</div>" +
-        "<h1>Ściągawka <em>Qt.</em></h1>" +
-        "<p>Najważniejsze mechanizmy Qt w jednym miejscu: cykl życia aplikacji, sygnały i sloty, model/view, QML i debugowanie. To materiał do czytania i notowania — kod uruchamiasz we własnym Qt Creator.</p></div>" +
+        '<div><div class="eyebrow" style="margin-bottom:14px">' + L("Referencja", "Reference") + '</div>' +
+        "<h1>" + L("Ściągawka <em>Qt.</em>", "Qt <em>cheat sheet.</em>") + "</h1>" +
+        "<p>" + L("Najważniejsze mechanizmy Qt w jednym miejscu: cykl życia aplikacji, sygnały i sloty, model/view, QML i debugowanie. To materiał do czytania i notowania — kod uruchamiasz we własnym Qt Creator.", "The most important Qt mechanisms in one place: application lifecycle, signals and slots, model/view, QML and debugging. Read it and take notes — you run the code in your own Qt Creator.") + "</p></div>" +
       "</div>" +
 
       '<div class="cheat-grid">' +
         '<div class="panel">' +
-          '<div class="panel-head"><h2>Cykl życia aplikacji</h2><span class="panel-link">kolejność</span></div>' +
+          '<div class="panel-head"><h2>' + L("Cykl życia aplikacji", "Application lifecycle") + '</h2><span class="panel-link">' + L("kolejność", "order") + '</span></div>' +
           '<div class="panel-body"><ol class="step-list">' +
-            "<li><strong>QApplication</strong> — tworzy kontekst GUI, fonty, styl i kolejkę zdarzeń.</li>" +
-            "<li><strong>Obiekt główny</strong> — okno, model lub kontroler z hierarchią rodzic–dziecko.</li>" +
-            "<li><strong>exec()</strong> — uruchamia pętlę zdarzeń i nie wraca, dopóki aplikacja działa.</li>" +
-            "<li><strong>Zdarzenia</strong> — wejście, timery, sieć i sygnały trafiają do pętli.</li>" +
-            "<li><strong>quit()</strong> — kończy pętlę; stos niszczy obiekty w odwrotnej kolejności.</li>" +
+            "<li><strong>QApplication</strong> — " + L("tworzy kontekst GUI, fonty, styl i kolejkę zdarzeń.", "creates the GUI context, fonts, style and event queue.") + "</li>" +
+            "<li><strong>" + L("Obiekt główny", "Root object") + "</strong> — " + L("okno, model lub kontroler z hierarchią rodzic–dziecko.", "a window, model or controller with a parent–child hierarchy.") + "</li>" +
+            "<li><strong>exec()</strong> — " + L("uruchamia pętlę zdarzeń i nie wraca, dopóki aplikacja działa.", "starts the event loop and does not return while the application runs.") + "</li>" +
+            "<li><strong>" + L("Zdarzenia", "Events") + "</strong> — " + L("wejście, timery, sieć i sygnały trafiają do pętli.", "input, timers, networking and signals all enter the loop.") + "</li>" +
+            "<li><strong>quit()</strong> — " + L("kończy pętlę; stos niszczy obiekty w odwrotnej kolejności.", "ends the loop; the stack destroys objects in reverse order.") + "</li>" +
           "</ol></div>" +
         "</div>" +
 
         '<div class="panel">' +
-          '<div class="panel-head"><h2>Sygnały i sloty</h2><span class="panel-link">connect</span></div>' +
+          '<div class="panel-head"><h2>' + L("Sygnały i sloty", "Signals and slots") + '</h2><span class="panel-link">connect</span></div>' +
           '<div class="panel-body"><div class="shortcut-table">' +
-            '<div class="shortcut-row"><span>pointer-to-member</span><div class="keys">sprawdzane w kompilacji</div></div>' +
-            '<div class="shortcut-row"><span>lambda + context</span><div class="keys">właściciel połączenia</div></div>' +
-            '<div class="shortcut-row"><span>Qt::QueuedConnection</span><div class="keys">inny wątek</div></div>' +
-            '<div class="shortcut-row"><span>Qt::UniqueConnection</span><div class="keys">bez duplikatów</div></div>' +
-            '<div class="shortcut-row"><span>QSignalBlocker</span><div class="keys">cisza na czas zmiany</div></div>' +
-            '<div class="shortcut-row"><span>disconnect()</span><div class="keys">koniec relacji</div></div>' +
+            '<div class="shortcut-row"><span>pointer-to-member</span><div class="keys">' + L("sprawdzane w kompilacji", "checked at compile time") + '</div></div>' +
+            '<div class="shortcut-row"><span>lambda + context</span><div class="keys">' + L("właściciel połączenia", "connection owner") + '</div></div>' +
+            '<div class="shortcut-row"><span>Qt::QueuedConnection</span><div class="keys">' + L("inny wątek", "another thread") + '</div></div>' +
+            '<div class="shortcut-row"><span>Qt::UniqueConnection</span><div class="keys">' + L("bez duplikatów", "no duplicates") + '</div></div>' +
+            '<div class="shortcut-row"><span>QSignalBlocker</span><div class="keys">' + L("cisza na czas zmiany", "silence while changing") + '</div></div>' +
+            '<div class="shortcut-row"><span>disconnect()</span><div class="keys">' + L("koniec relacji", "end of the connection") + '</div></div>' +
           "</div></div>" +
         "</div>" +
 
         '<div class="panel">' +
-          '<div class="panel-head"><h2>Klasy, które warto znać</h2><span class="panel-link">Qt 6</span></div>' +
+          '<div class="panel-head"><h2>' + L("Klasy, które warto znać", "Classes worth knowing") + '</h2><span class="panel-link">Qt 6</span></div>' +
           '<div class="panel-body"><ul class="clean-list">' +
-            "<li><code>QObject</code> — tożsamość, hierarchia, sygnały i własności.</li>" +
-            "<li><code>QWidget</code> — klasyczny interfejs oparty na zdarzeniach i paintEvent.</li>" +
-            "<li><code>QAbstractItemModel</code> — most między danymi a widokiem.</li>" +
-            "<li><code>QThread</code> — wątek z własną pętlą zdarzeń i affinity obiektów.</li>" +
-            "<li><code>QNetworkAccessManager</code> — asynchroniczne żądania HTTP.</li>" +
-            "<li><code>QQmlApplicationEngine</code> — uruchamia scenę QML i ładuje typy C++.</li>" +
+            "<li><code>QObject</code> — " + L("tożsamość, hierarchia, sygnały i własności.", "identity, hierarchy, signals and properties.") + "</li>" +
+            "<li><code>QWidget</code> — " + L("klasyczny interfejs oparty na zdarzeniach i paintEvent.", "the classic event-driven interface and paintEvent.") + "</li>" +
+            "<li><code>QAbstractItemModel</code> — " + L("most między danymi a widokiem.", "the bridge between data and view.") + "</li>" +
+            "<li><code>QThread</code> — " + L("wątek z własną pętlą zdarzeń i affinity obiektów.", "a thread with its own event loop and object affinity.") + "</li>" +
+            "<li><code>QNetworkAccessManager</code> — " + L("asynchroniczne żądania HTTP.", "asynchronous HTTP requests.") + "</li>" +
+            "<li><code>QQmlApplicationEngine</code> — " + L("uruchamia scenę QML i ładuje typy C++.", "loads the QML scene and exposes C++ types.") + "</li>" +
           "</ul></div>" +
         "</div>" +
 
         '<div class="panel">' +
-          '<div class="panel-head"><h2>QML w skrócie</h2><span class="panel-link">deklaratywnie</span></div>' +
+          '<div class="panel-head"><h2>' + L("QML w skrócie", "QML in brief") + '</h2><span class="panel-link">' + L("deklaratywnie", "declaratively") + '</span></div>' +
           '<div class="panel-body"><ul class="clean-list">' +
-            "<li><code>property</code> — stan; zmiana uruchamia bindingi zależne od niego.</li>" +
-            "<li><code>anchors</code> — relacje geometrii między elementami.</li>" +
-            "<li><code>states</code> / <code>transitions</code> — warianty wyglądu i animacje.</li>" +
-            "<li><code>ListView</code> — wirtualizowana lista z delegatami.</li>" +
-            "<li><code>Loader</code> — leniwe ładowanie ciężkich komponentów.</li>" +
-            "<li><code>QML_ELEMENT</code> — rejestracja typu C++ w systemie typów QML.</li>" +
+            "<li><code>property</code> — " + L("stan; zmiana uruchamia bindingi zależne od niego.", "state; changing it re-evaluates dependent bindings.") + "</li>" +
+            "<li><code>anchors</code> — " + L("relacje geometrii między elementami.", "geometry relationships between items.") + "</li>" +
+            "<li><code>states</code> / <code>transitions</code> — " + L("warianty wyglądu i animacje.", "visual variants and animations.") + "</li>" +
+            "<li><code>ListView</code> — " + L("wirtualizowana lista z delegatami.", "a virtualised list with delegates.") + "</li>" +
+            "<li><code>Loader</code> — " + L("leniwe ładowanie ciężkich komponentów.", "lazy loading for heavy components.") + "</li>" +
+            "<li><code>QML_ELEMENT</code> — " + L("rejestracja typu C++ w systemie typów QML.", "registers a C++ type in the QML type system.") + "</li>" +
           "</ul></div>" +
         "</div>" +
 
         '<div class="panel">' +
-          '<div class="panel-head"><h2>Debug checklist</h2><span class="panel-link">zanim zgadniesz</span></div>' +
+          '<div class="panel-head"><h2>' + L("Debug checklist", "Debug checklist") + '</h2><span class="panel-link">' + L("zanim zgadniesz", "before you guess") + '</span></div>' +
           '<div class="panel-body"><ul class="clean-list">' +
-            "<li>Sprawdź, czy obiekt ma rodzica i kto go zniszczy.</li>" +
-            "<li>Ustaw <code>QT_LOGGING_RULES</code> i kategorie <code>qCDebug</code>.</li>" +
-            "<li>Uruchom z <code>QT_FATAL_WARNINGS=1</code>, żeby ostrzeżenia nie umknęły.</li>" +
-            "<li>Sprawdź wątki: dostęp do GUI tylko z wątku głównego.</li>" +
-            "<li>W QML unikaj bindingów tworzących pętle zależności.</li>" +
-            "<li>Profiluj, zanim zoptymalizujesz — zgadnięcie prawie zawsze myli.</li>" +
+            "<li>" + L("Sprawdź, czy obiekt ma rodzica i kto go zniszczy.", "Check whether the object has a parent and who will destroy it.") + "</li>" +
+            "<li>" + L("Ustaw <code>QT_LOGGING_RULES</code> i kategorie <code>qCDebug</code>.", "Set <code>QT_LOGGING_RULES</code> and <code>qCDebug</code> categories.") + "</li>" +
+            "<li>" + L("Uruchom z <code>QT_FATAL_WARNINGS=1</code>, żeby ostrzeżenia nie umknęły.", "Run with <code>QT_FATAL_WARNINGS=1</code> so warnings cannot slip past.") + "</li>" +
+            "<li>" + L("Sprawdź wątki: dostęp do GUI tylko z wątku głównego.", "Check threads: only the main thread may touch the GUI.") + "</li>" +
+            "<li>" + L("W QML unikaj bindingów tworzących pętle zależności.", "In QML, avoid bindings that create dependency loops.") + "</li>" +
+            "<li>" + L("Profiluj, zanim zoptymalizujesz — zgadnięcie prawie zawsze myli.", "Profile before optimizing — guessing is almost always wrong.") + "</li>" +
           "</ul></div>" +
         "</div>" +
 
         '<div class="panel">' +
-          '<div class="panel-head"><h2>Słownik</h2><span class="panel-link">pojęcia</span></div>' +
+          '<div class="panel-head"><h2>' + L("Słownik", "Glossary") + '</h2><span class="panel-link">' + L("pojęcia", "terms") + '</span></div>' +
           '<div class="panel-body"><ul class="clean-list">' +
-            "<li><strong>MOC</strong> — generator kodu dla klas z <code>Q_OBJECT</code>.</li>" +
-            "<li><strong>Event loop</strong> — pętla odbierająca i rozdzielająca zdarzenia.</li>" +
-            "<li><strong>Affinity</strong> — przypisanie obiektu do wątku i jego pętli.</li>" +
-            "<li><strong>Model/view</strong> — rozdział danych, prezentacji i edycji.</li>" +
-            "<li><strong>Binding</strong> — zależność QML, która sama się przelicza.</li>" +
-            "<li><strong>Scene graph</strong> — drzewo renderowania Qt Quick.</li>" +
+            "<li><strong>MOC</strong> — " + L("generator kodu dla klas z <code>Q_OBJECT</code>.", "the code generator for classes with <code>Q_OBJECT</code>.") + "</li>" +
+            "<li><strong>Event loop</strong> — " + L("pętla odbierająca i rozdzielająca zdarzenia.", "the loop that receives and dispatches events.") + "</li>" +
+            "<li><strong>Affinity</strong> — " + L("przypisanie obiektu do wątku i jego pętli.", "the thread and event loop an object belongs to.") + "</li>" +
+            "<li><strong>Model/view</strong> — " + L("rozdział danych, prezentacji i edycji.", "separation of data, presentation and editing.") + "</li>" +
+            "<li><strong>Binding</strong> — " + L("zależność QML, która sama się przelicza.", "a QML dependency that re-evaluates itself.") + "</li>" +
+            "<li><strong>Scene graph</strong> — " + L("drzewo renderowania Qt Quick.", "the Qt Quick rendering tree.") + "</li>" +
           "</ul></div>" +
         "</div>" +
       "</div>";
@@ -999,28 +1078,28 @@
      ODZNAKI
      ============================================================ */
   function renderBadges() {
-    setCrumbs([{ label: "Odznaki" }]);
+    setCrumbs([{ label: L("Odznaki", "Badges") }]);
     const xp = computeXP();
     const lvl = levelInfo(xp);
     const unlocked = D.achievements.filter((a) => isUnlocked(a));
 
     viewEl.innerHTML =
       '<div class="page-head">' +
-        "<div><div class=\"eyebrow\" style=\"margin-bottom:14px\">Postęp</div>" +
-        "<h1>Odznaki i <em>poziomy.</em></h1>" +
-        "<p>Postęp zapisuje się lokalnie w przeglądarce. Wracasz w każdej chwili — na tym samym urządzeniu.</p></div>" +
-        '<div class="head-actions"><span class="chip">' + unlocked.length + " / " + D.achievements.length + " odznak</span></div>" +
+        '<div><div class="eyebrow" style="margin-bottom:14px">' + L("Postęp", "Progress") + '</div>' +
+        "<h1>" + L("Odznaki i <em>poziomy.</em>", "Badges and <em>levels.</em>") + "</h1>" +
+        "<p>" + L("Postęp zapisuje się lokalnie w przeglądarce. Wracasz w każdej chwili — na tym samym urządzeniu.", "Progress is saved locally in your browser. Come back whenever you like — on the same device.") + "</p></div>" +
+        '<div class="head-actions"><span class="chip">' + unlocked.length + " / " + D.achievements.length + " " + L("odznak", "badges") + "</span></div>" +
       "</div>" +
 
       '<div class="panel" style="margin-bottom:22px">' +
-        '<div class="panel-head"><h2>Drabinka poziomów</h2><span class="panel-link">' + xp + " XP</span></div>" +
+        '<div class="panel-head"><h2>' + L("Drabinka poziomów", "Level ladder") + '</h2><span class="panel-link">' + xp + " XP</span></div>" +
         '<div class="panel-body"><div class="level-ladder">' +
           LEVELS.map((l, i) => {
             const reached = xp >= l.min;
             return (
               '<div class="ladder-item ' + (i === lvl.index ? "is-current" : "") + " " + (reached ? "is-reached" : "") + '">' +
                 '<span class="ladder-dot">' + (reached ? WI("check") : pad2(i + 1)) + "</span>" +
-                '<span class="ladder-name">' + l.name + "</span>" +
+                '<span class="ladder-name">' + (LANG === "en" ? l.en : l.pl) + "</span>" +
                 '<span class="ladder-xp">' + l.min + " XP</span>" +
               "</div>"
             );
@@ -1034,9 +1113,9 @@
           return (
             '<div class="badge-card ' + (open ? "is-unlocked" : "is-locked") + '">' +
               '<div class="badge-icon">' + WI(open ? a.icon : "lock") + "</div>" +
-              "<h3>" + a.title + "</h3>" +
-              "<p>" + a.desc + "</p>" +
-              '<div class="badge-state">' + (open ? WI("check") + " Zdobyta" : "Do zdobycia") + "</div>" +
+              "<h3>" + tx(a.title) + "</h3>" +
+              "<p>" + tx(a.desc) + "</p>" +
+              '<div class="badge-state">' + (open ? WI("check") + " " + L("Zdobyta", "Earned") : L("Do zdobycia", "Not earned yet")) + "</div>" +
             "</div>"
           );
         }).join("") +
@@ -1047,11 +1126,11 @@
      ROUTER
      ============================================================ */
   function renderNotFound() {
-    setCrumbs([{ label: "Nie znaleziono" }]);
+    setCrumbs([{ label: L("Nie znaleziono", "Not found") }]);
     viewEl.innerHTML =
       '<div class="empty-state" style="margin-top:60px">' + WI("compass") +
-        "<h3>Ten plik jeszcze nie istnieje</h3><p>Wygląda na to, że adres prowadzi donikąd. Wróć do panelu nauki.</p>" +
-        '<a class="btn btn--primary" href="#/dashboard">Wróć do dashboardu</a>' +
+        "<h3>" + L("Ten plik jeszcze nie istnieje", "This page does not exist yet") + "</h3><p>" + L("Wygląda na to, że adres prowadzi donikąd. Wróć do panelu nauki.", "Looks like this address leads nowhere. Head back to the learning panel.") + "</p>" +
+        '<a class="btn btn--primary" href="#/dashboard">' + L("Wróć do dashboardu", "Back to dashboard") + "</a>" +
       "</div>";
   }
 
@@ -1089,18 +1168,18 @@
     updateChrome();
 
     const staticTitles = {
-      dashboard: "Panel nauki — SIGNAL",
-      courses: "Katalog kursów — SIGNAL",
-      cheatsheet: "Ściągawka — SIGNAL",
-      badges: "Odznaki — SIGNAL"
+      dashboard: L("Panel nauki — SIGNAL", "Learning panel — SIGNAL"),
+      courses: L("Katalog kursów — SIGNAL", "Course catalog — SIGNAL"),
+      cheatsheet: L("Ściągawka — SIGNAL", "Cheat sheet — SIGNAL"),
+      badges: L("Odznaki — SIGNAL", "Badges — SIGNAL")
     };
     if (staticTitles[route.view]) {
       document.title = staticTitles[route.view];
     } else if (route.view === "path") {
       const path = pathById[route.param];
-      document.title = path ? path.title + " — ścieżka — SIGNAL" : "Nie znaleziono — SIGNAL";
+      document.title = path ? tx(path.title) + L(" — ścieżka — SIGNAL", " — path — SIGNAL") : L("Nie znaleziono — SIGNAL", "Not found — SIGNAL");
     } else if (!/^(course|lesson|quiz)$/.test(route.view)) {
-      document.title = "Nie znaleziono — SIGNAL";
+      document.title = L("Nie znaleziono — SIGNAL", "Not found — SIGNAL");
     }
 
     if (preserveScroll) {
@@ -1129,10 +1208,10 @@
     }
     saveState();
     toast(nowDone
-      ? "+" + lesson.xp + " XP · Ukończono: <strong>" + lesson.title + "</strong>"
-      : "Cofnięto ukończenie lekcji");
+      ? "+" + lesson.xp + " XP · " + L("Ukończono: ", "Completed: ") + "<strong>" + esc(tx(lesson.title)) + "</strong>"
+      : L("Cofnięto ukończenie lekcji", "Lesson marked as incomplete"));
     if (nowDone && courseStats(course).done === course.lessonOrder.length) {
-      setTimeout(() => toast("Kurs ukończony: <strong>" + course.title + "</strong>"), 520);
+      setTimeout(() => toast(L("Kurs ukończony: ", "Course completed: ") + "<strong>" + esc(tx(course.title)) + "</strong>"), 520);
     }
     updateChrome();
     celebrate(beforeAch, beforeLvl);
@@ -1140,6 +1219,12 @@
   }
 
   document.addEventListener("click", (e) => {
+    const langBtn = e.target.closest('[data-action="set-lang"]');
+    if (langBtn) {
+      e.preventDefault();
+      setLang(langBtn.dataset.lang);
+      return;
+    }
     const menuBtn = e.target.closest('[data-action="menu"]');
     if (menuBtn) {
       appEl.classList.toggle("is-menu-open");
@@ -1192,16 +1277,16 @@
     const q = norm(query.trim());
     const items = [];
     D.courses.forEach((c) => {
-      const hay = norm(c.title + " " + c.subtitle + " " + c.level);
+      const hay = norm(tx(c.title) + " " + tx(c.subtitle) + " " + levelLabel(c.level));
       if (!q || hay.indexOf(q) !== -1) {
-        items.push({ kind: "Kurs", label: c.title, meta: c.level + " · " + lessonsLabel(c.lessonOrder.length), href: "#/course/" + c.id, icon: "book" });
+        items.push({ kind: L("Kurs", "Course"), label: tx(c.title), meta: levelLabel(c.level) + " · " + lessonsLabel(c.lessonOrder.length), href: "#/course/" + c.id, icon: "book" });
       }
     });
     allLessons.forEach((l) => {
       const course = courseById[l.courseId];
-      const hay = norm(l.title + " " + l.summary + " " + course.title);
+      const hay = norm(tx(l.title) + " " + tx(l.summary) + " " + tx(course.title));
       if (!q || hay.indexOf(q) !== -1) {
-        items.push({ kind: "Lekcja", label: l.title, meta: course.title + " · " + l.minutes + " min", href: "#/lesson/" + l.id, icon: "play" });
+        items.push({ kind: L("Lekcja", "Lesson"), label: tx(l.title), meta: tx(course.title) + " · " + l.minutes + " min", href: "#/lesson/" + l.id, icon: "play" });
       }
     });
     return items.slice(0, 18);
@@ -1211,7 +1296,7 @@
     paletteItems = buildPalette(query);
     paletteIndex = 0;
     if (!paletteItems.length) {
-      paletteResults.innerHTML = '<div class="palette-empty">Brak wyników. Spróbuj „sygnały”, „model/view” albo „QML”.</div>';
+      paletteResults.innerHTML = '<div class="palette-empty">' + L("Brak wyników. Spróbuj „sygnały”, „model/view” albo „QML”.", "No results. Try “signals”, “model/view” or “QML”.") + "</div>";
       return;
     }
     paletteResults.innerHTML = paletteItems.map((item, i) => (
@@ -1293,6 +1378,7 @@
      START
      ============================================================ */
   $$("[data-icon]").forEach((el) => { el.innerHTML = WI(el.dataset.icon); });
+  applyChromeLang();
   if (!location.hash) {
     try { history.replaceState(null, "", "#/dashboard"); } catch (err) { location.hash = "#/dashboard"; }
   }

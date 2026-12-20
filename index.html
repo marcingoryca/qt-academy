@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIGNAL — akademia Qt</title>
-  <meta name="description" content="Naucz się Qt od podstaw do poziomu ninja: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku, bez kompilatora w przeglądarce.">
+  <meta name="description" content="Naucz się Qt od podstaw do poziomu ninja: QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć, architektura i wydajność. Czysta teoria po polsku lub angielsku — kod uruchamiasz we własnym Qt Creator.">
   <meta name="theme-color" content="#f5f8f6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +18,22 @@
     <div class="wrap">
       <a href="index.html" class="logo">
         <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>SIGNAL<small>akademia Qt</small></span>
+        <span>SIGNAL<small data-pl="akademia Qt" data-en="Qt academy">akademia Qt</small></span>
       </a>
       <div class="nav-links">
-        <a href="#sciezki">Ścieżki</a>
-        <a href="#program">Program</a>
-        <a href="#metoda">Metoda</a>
-        <a href="#qml">QML</a>
-        <a href="#faq">FAQ</a>
+        <a href="#sciezki" data-pl="Ścieżki" data-en="Paths">Ścieżki</a>
+        <a href="#program" data-pl="Program" data-en="Program">Program</a>
+        <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+        <a href="#qml" data-pl="QML" data-en="QML">QML</a>
+        <a href="#faq" data-pl="FAQ" data-en="FAQ">FAQ</a>
       </div>
       <div class="nav-actions">
-        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
-        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+          <button type="button" data-action="set-lang" data-lang="en">EN</button>
+        </div>
+        <a href="platform.html" class="btn btn--ghost btn--sm" data-pl="Wejdź do platformy" data-en="Open the platform">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm"><span data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</span> <span data-icon="arrowRight"></span></a>
       </div>
     </div>
   </nav>
@@ -39,18 +43,18 @@
   <header class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <div class="eyebrow">Akademia Qt · po polsku</div>
-        <h1>Od pierwszego okna do <em>poziomu&nbsp;ninja.</em></h1>
-        <p>Qt od absolutnych podstaw po architekturę dużej aplikacji. QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć i wydajność — czysta teoria bez kompilatora w przeglądarce.</p>
+        <div class="eyebrow" data-pl="Akademia Qt · po polsku i angielsku" data-en="Qt academy · Polish &amp; English">Akademia Qt · po polsku i angielsku</div>
+        <h1 data-pl-html="Od pierwszego okna do <em>poziomu&nbsp;ninja.</em>" data-en-html="From the first window to <em>ninja&nbsp;level.</em>">Od pierwszego okna do <em>poziomu&nbsp;ninja.</em></h1>
+        <p data-pl="Qt od absolutnych podstaw po architekturę dużej aplikacji. QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć i wydajność — czysta teoria bez kompilatora w przeglądarce." data-en="Qt from absolute basics to large-application architecture. QObject, signals and slots, widgets, model/view, QML, threads, networking and performance — pure theory with no compiler in the browser.">Qt od absolutnych podstaw po architekturę dużej aplikacji. QObject, sygnały i sloty, widgety, model/view, QML, wątki, sieć i wydajność — czysta teoria bez kompilatora w przeglądarce.</p>
         <div class="hero-actions">
-          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
-          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+          <a href="platform.html#/dashboard" class="btn btn--primary"><span data-pl="Zacznij za darmo" data-en="Start for free">Zacznij za darmo</span> <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost" data-pl="Zobacz program" data-en="See the program">Zobacz program</a>
         </div>
         <div class="hero-stats">
-          <div><strong>10</strong><span>kursów</span></div>
-          <div><strong>40</strong><span>lekcji</span></div>
-          <div><strong>2</strong><span>ścieżki</span></div>
-          <div><strong>100%</strong><span>po polsku</span></div>
+          <div><strong>10</strong><span data-pl="kursów" data-en="courses">kursów</span></div>
+          <div><strong>40</strong><span data-pl="lekcji" data-en="lessons">lekcji</span></div>
+          <div><strong>2</strong><span data-pl="ścieżki" data-en="paths">ścieżki</span></div>
+          <div><strong>100%</strong><span data-pl="po polsku i angielsku" data-en="in Polish &amp; English">po polsku i angielsku</span></div>
         </div>
       </div>
 
@@ -138,8 +142,8 @@
             </g>
 
             <!-- treść -->
-            <text x="254" y="132" font-family="Manrope, sans-serif" font-size="20" font-weight="700" fill="#0b3d2c">Projekty</text>
-            <text x="254" y="152" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74">modele · widoki · sygnały</text>
+            <text x="254" y="132" font-family="Manrope, sans-serif" font-size="20" font-weight="700" fill="#0b3d2c" data-pl="Projekty" data-en="Projects">Projekty</text>
+            <text x="254" y="152" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74" data-pl="modele · widoki · sygnały" data-en="models · views · signals">modele · widoki · sygnały</text>
 
             <g filter="url(#qBlur4)" opacity="0.5">
               <rect x="254" y="172" width="158" height="98" rx="12" fill="#d1fae5"/>
@@ -149,22 +153,22 @@
               <rect x="254" y="172" width="158" height="98" rx="12" fill="url(#qCard)" stroke="rgba(11,61,44,.1)"/>
               <rect x="272" y="190" width="30" height="30" rx="8" fill="#0e9f6e"/>
               <path d="M279 205l5 5 10-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="272" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Model danych</text>
+              <text x="272" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c" data-pl="Model danych" data-en="Data model">Model danych</text>
               <text x="272" y="256" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">QAbstractTableModel</text>
             </g>
             <g>
               <rect x="426" y="172" width="158" height="98" rx="12" fill="url(#qCard)" stroke="rgba(11,61,44,.1)"/>
               <circle cx="452" cy="206" r="12" fill="none" stroke="#0ea5e9" stroke-width="3"/>
               <circle cx="452" cy="206" r="4" fill="#0ea5e9"/>
-              <text x="444" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Sygnały</text>
+              <text x="444" y="240" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c" data-pl="Sygnały" data-en="Signals">Sygnały</text>
               <text x="444" y="256" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">signal · slot · connect</text>
             </g>
 
             <rect x="254" y="288" width="330" height="98" rx="12" fill="#f4fbf7" stroke="rgba(11,61,44,.08)"/>
             <text x="272" y="312" font-family="JetBrains Mono, monospace" font-size="8" fill="#7b8f83">SIGNAL MONITOR</text>
             <g font-family="JetBrains Mono, monospace" font-size="8" fill="#43584c">
-              <text x="272" y="334">clicked()  →  onOtworz  · 0.11 ms</text>
-              <text x="272" y="350">started()  →  pracuj()  · 0.08 ms</text>
+              <text x="272" y="334" data-pl="clicked()  →  onOtworz  · 0.11 ms" data-en="clicked()  →  onOpen  · 0.11 ms">clicked()  →  onOtworz  · 0.11 ms</text>
+              <text x="272" y="350" data-pl="started()  →  pracuj()  · 0.08 ms" data-en="started()  →  work()  · 0.08 ms">started()  →  pracuj()  · 0.08 ms</text>
               <text x="272" y="366">dataChanged → repaint  · 0.04 ms</text>
             </g>
             <rect x="272" y="374" width="294" height="1" fill="rgba(11,61,44,.08)"/>
@@ -224,10 +228,10 @@
             <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fde68a,#d97706)"></span><span class="name">QThread::started</span><span class="mode">0.08 ms</span></div>
             <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#5eead4,#0f766e)"></span><span class="name">QAbstractItemModel::data</span><span class="mode">0.04 ms</span></div>
             <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"></span><span class="name">QQmlEngine::load</span><span class="mode">0.30 ms</span></div>
-            <footer><span>5 zdarzeń</span><span>0.55 ms</span></footer>
+            <footer><span data-pl="5 zdarzeń" data-en="5 events">5 zdarzeń</span><span>0.55 ms</span></footer>
           </div>
         </div>
-        <div class="art-note"><span class="dot"></span><span><strong>40 lekcji</strong> · od pierwszego okna do architektury</span></div>
+        <div class="art-note"><span class="dot"></span><span data-pl-html="<strong>40 lekcji</strong> · od pierwszego okna do architektury" data-en-html="<strong>40 lessons</strong> · from the first window to architecture"><strong>40 lekcji</strong> · od pierwszego okna do architektury</span></div>
       </div>
     </div>
   </header>
@@ -243,10 +247,10 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
-          <h2>Jeden framework. Dwie <em>drogi.</em></h2>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Dwie ścieżki" data-en="Two paths">Dwie ścieżki</div>
+          <h2 data-pl-html="Jeden framework. Dwie <em>drogi.</em>" data-en-html="One framework. Two <em>roads.</em>">Jeden framework. Dwie <em>drogi.</em></h2>
         </div>
-        <p>Fundamenty prowadzą od pierwszego okna do QML. Poziom ninja wchodzi tam, gdzie liczą się wątki, architektura, pomiar i dostarczenie aplikacji.</p>
+        <p data-pl="Fundamenty prowadzą od pierwszego okna do QML. Poziom ninja wchodzi tam, gdzie liczą się wątki, architektura, pomiar i dostarczenie aplikacji." data-en="Foundations take you from the first window to QML. The ninja level goes where threads, architecture, measurement and application delivery matter.">Fundamenty prowadzą od pierwszego okna do QML. Poziom ninja wchodzi tam, gdzie liczą się wątki, architektura, pomiar i dostarczenie aplikacji.</p>
       </div>
       <div class="paths-grid" id="pathsGrid"></div>
     </div>
@@ -256,10 +260,10 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow" style="margin-bottom:20px">Program</div>
-          <h2>Dziesięć kursów. <em>Zero lania wody.</em></h2>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Program" data-en="Program">Program</div>
+          <h2 data-pl-html="Dziesięć kursów. <em>Zero lania wody.</em>" data-en-html="Ten courses. <em>Zero fluff.</em>">Dziesięć kursów. <em>Zero lania wody.</em></h2>
         </div>
-        <p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i lista rzeczy do sprawdzenia we własnym projekcie. Platforma daje teorię — resztę robisz w Qt Creator.</p>
+        <p data-pl="Każda lekcja to jedna konkretna umiejętność, fragment kodu i lista rzeczy do sprawdzenia we własnym projekcie. Platforma daje teorię — resztę robisz w Qt Creator." data-en="Every lesson is one concrete skill, a code snippet and a checklist to verify in your own project. The platform gives you the theory — you do the rest in Qt Creator.">Każda lekcja to jedna konkretna umiejętność, fragment kodu i lista rzeczy do sprawdzenia we własnym projekcie. Platforma daje teorię — resztę robisz w Qt Creator.</p>
       </div>
       <div class="course-grid" id="courseGrid"></div>
     </div>
@@ -269,36 +273,36 @@
     <div class="wrap">
       <div class="method-grid">
         <div class="method-copy">
-          <div class="eyebrow">Metoda</div>
-          <h2>Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
-          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania we własnym projekcie. Platforma nie kompiluje kodu — Ty masz pełną kontrolę nad narzędziami.</p>
+          <div class="eyebrow" data-pl="Metoda" data-en="Method">Metoda</div>
+          <h2 data-pl-html="Uczysz się <em>rozumieniem,</em> nie kopiowaniem." data-en-html="You learn by <em>understanding,</em> not copying.">Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
+          <p data-pl="Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania we własnym projekcie. Platforma nie kompiluje kodu — Ty masz pełną kontrolę nad narzędziami." data-en="Instead of hours of theory you get a short dose of knowledge, a quiz and a task to complete in your own project. The platform does not compile code — you stay in full control of your tools.">Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania we własnym projekcie. Platforma nie kompiluje kodu — Ty masz pełną kontrolę nad narzędziami.</p>
           <div class="method-steps">
             <div class="method-step">
               <div class="step-num">01</div>
-              <div><h3>Czytasz zwięźle</h3><p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii.</p></div>
+              <div><h3 data-pl="Czytasz zwięźle" data-en="Read concisely">Czytasz zwięźle</h3><p data-pl="Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii." data-en="Every lesson is one concrete skill, a code snippet and common mistakes. No unnecessary theory.">Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii.</p></div>
             </div>
             <div class="method-step">
               <div class="step-num">02</div>
-              <div><h3>Sprawdzasz w Qt Creator</h3><p>Kod z lekcji przenosisz do własnego projektu. Budujesz, uruchamiasz i debugujesz po swojemu.</p></div>
+              <div><h3 data-pl="Sprawdzasz w Qt Creator" data-en="Verify in Qt Creator">Sprawdzasz w Qt Creator</h3><p data-pl="Kod z lekcji przenosisz do własnego projektu. Budujesz, uruchamiasz i debugujesz po swojemu." data-en="Move the lesson code into your own project. Build, run and debug it your way.">Kod z lekcji przenosisz do własnego projektu. Budujesz, uruchamiasz i debugujesz po swojemu.</p></div>
             </div>
             <div class="method-step">
               <div class="step-num">03</div>
-              <div><h3>Utrwalasz quizem</h3><p>Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie.</p></div>
+              <div><h3 data-pl="Utrwalasz quizem" data-en="Reinforce with a quiz">Utrwalasz quizem</h3><p data-pl="Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie." data-en="A short test checks whether you understand the concepts. Progress, notes and scores are saved locally.">Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie.</p></div>
             </div>
           </div>
         </div>
 
         <div class="pipeline-panel">
-          <div class="pipeline-head"><span class="dot"></span> Qt · jedna aplikacja</div>
+          <div class="pipeline-head"><span class="dot"></span> <span data-pl="Qt · jedna aplikacja" data-en="Qt · one application">Qt · jedna aplikacja</span></div>
           <div class="pipeline-flow">
-            <div class="pf-stage"><span>01</span><strong>QObject</strong><em>tożsamość + własność</em></div>
-            <div class="pf-stage"><span>02</span><strong>Signal</strong><em>zdarzenie</em></div>
-            <div class="pf-stage"><span>03</span><strong>Slot</strong><em>reakcja</em></div>
-            <div class="pf-stage"><span>04</span><strong>Event loop</strong><em>rozdzielanie</em></div>
-            <div class="pf-stage"><span>05</span><strong>Model/View</strong><em>dane i prezentacja</em></div>
-            <div class="pf-stage"><span>06</span><strong>Deploy</strong><em>biblioteki + wtyczki</em></div>
+            <div class="pf-stage"><span>01</span><strong>QObject</strong><em data-pl="tożsamość + własność" data-en="identity + ownership">tożsamość + własność</em></div>
+            <div class="pf-stage"><span>02</span><strong>Signal</strong><em data-pl="zdarzenie" data-en="event">zdarzenie</em></div>
+            <div class="pf-stage"><span>03</span><strong>Slot</strong><em data-pl="reakcja" data-en="reaction">reakcja</em></div>
+            <div class="pf-stage"><span>04</span><strong>Event loop</strong><em data-pl="rozdzielanie" data-en="dispatching">rozdzielanie</em></div>
+            <div class="pf-stage"><span>05</span><strong>Model/View</strong><em data-pl="dane i prezentacja" data-en="data and presentation">dane i prezentacja</em></div>
+            <div class="pf-stage"><span>06</span><strong>Deploy</strong><em data-pl="biblioteki + wtyczki" data-en="libraries + plugins">biblioteki + wtyczki</em></div>
           </div>
-          <div class="pipeline-note"><span>Deklarujesz</span><span>Qt reaguje</span><span>Ty utrzymujesz</span></div>
+          <div class="pipeline-note"><span data-pl="Deklarujesz" data-en="You declare">Deklarujesz</span><span data-pl="Qt reaguje" data-en="Qt reacts">Qt reaguje</span><span data-pl="Ty utrzymujesz" data-en="You maintain">Ty utrzymujesz</span></div>
         </div>
       </div>
     </div>
@@ -308,9 +312,9 @@
     <div class="wrap">
       <div class="lookdev-panel">
         <div class="lookdev-copy">
-          <div class="eyebrow" style="margin-bottom:0">Ścieżka 02</div>
-          <h2>QML.<br>Od deklaracji do <em>sceny.</em></h2>
-          <p>Nie uczymy kopiowania gotowych ekranów. Uczymy modelu: bindingi i ich zależności, stany i przejścia, komponenty, wirtualizowane listy oraz integracja typów C++ z silnikiem QML.</p>
+          <div class="eyebrow" style="margin-bottom:0" data-pl="Ścieżka 02" data-en="Path 02">Ścieżka 02</div>
+          <h2 data-pl-html="QML.<br>Od deklaracji do <em>sceny.</em>" data-en-html="QML.<br>From declaration to <em>scene.</em>">QML.<br>Od deklaracji do <em>sceny.</em></h2>
+          <p data-pl="Nie uczymy kopiowania gotowych ekranów. Uczymy modelu: bindingi i ich zależności, stany i przejścia, komponenty, wirtualizowane listy oraz integracja typów C++ z silnikiem QML." data-en="We do not teach copy-pasting ready-made screens. We teach the model: bindings and their dependencies, states and transitions, components, virtualised lists and integrating C++ types with the QML engine.">Nie uczymy kopiowania gotowych ekranów. Uczymy modelu: bindingi i ich zależności, stany i przejścia, komponenty, wirtualizowane listy oraz integracja typów C++ z silnikiem QML.</p>
           <div class="lookdev-tags">
             <span>Binding</span>
             <span>Anchors</span>
@@ -319,7 +323,7 @@
             <span>QML_ELEMENT</span>
             <span>Scene graph</span>
           </div>
-          <a href="platform.html#/course/qml" class="btn btn--primary">Wejdź w kurs QML <span data-icon="arrowRight"></span></a>
+          <a href="platform.html#/course/qml" class="btn btn--primary"><span data-pl="Wejdź w kurs QML" data-en="Open the QML course">Wejdź w kurs QML</span> <span data-icon="arrowRight"></span></a>
         </div>
         <div class="lookdev-visual">
           <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -362,33 +366,33 @@
             <circle cx="164" cy="139" r="4" fill="#34d399"/>
             <text x="186" y="143" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7f74">Main.qml</text>
 
-            <text x="136" y="196" font-family="Manrope, sans-serif" font-size="18" font-weight="700" fill="#0b3d2c">Ulubione</text>
-            <text x="136" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74">bindingi aktualizują się same</text>
+            <text x="136" y="196" font-family="Manrope, sans-serif" font-size="18" font-weight="700" fill="#0b3d2c" data-pl="Ulubione" data-en="Favorites">Ulubione</text>
+            <text x="136" y="214" font-family="Manrope, sans-serif" font-size="9" fill="#6b7f74" data-pl="bindingi aktualizują się same" data-en="bindings update themselves">bindingi aktualizują się same</text>
 
             <g>
               <rect x="136" y="236" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
               <rect x="152" y="252" width="26" height="26" rx="8" fill="#0e9f6e"/>
-              <text x="192" y="262" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Alfa</text>
-              <text x="192" y="278" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">12 zadań · 4 aktywne</text>
+              <text x="192" y="262" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c" data-pl="Projekt Alfa" data-en="Project Alpha">Projekt Alfa</text>
+              <text x="192" y="278" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74" data-pl="12 zadań · 4 aktywne" data-en="12 tasks · 4 active">12 zadań · 4 aktywne</text>
               <circle cx="476" cy="266" r="5" fill="#41cd52"/>
             </g>
             <g>
               <rect x="136" y="306" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
               <rect x="152" y="322" width="26" height="26" rx="8" fill="#0ea5e9"/>
-              <text x="192" y="332" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Beta</text>
-              <text x="192" y="348" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">8 zadań · 2 aktywne</text>
+              <text x="192" y="332" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c" data-pl="Projekt Beta" data-en="Project Beta">Projekt Beta</text>
+              <text x="192" y="348" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74" data-pl="8 zadań · 2 aktywne" data-en="8 tasks · 2 active">8 zadań · 2 aktywne</text>
               <circle cx="476" cy="336" r="5" fill="#cbd5e1"/>
             </g>
             <g>
               <rect x="136" y="376" width="368" height="58" rx="12" fill="url(#lvCard2)" stroke="rgba(11,61,44,.09)"/>
               <rect x="152" y="392" width="26" height="26" rx="8" fill="#f59e0b"/>
-              <text x="192" y="402" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c">Projekt Gamma</text>
-              <text x="192" y="418" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74">21 zadań · 9 aktywnych</text>
+              <text x="192" y="402" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#0b3d2c" data-pl="Projekt Gamma" data-en="Project Gamma">Projekt Gamma</text>
+              <text x="192" y="418" font-family="Manrope, sans-serif" font-size="8" fill="#6b7f74" data-pl="21 zadań · 9 aktywnych" data-en="21 tasks · 9 active">21 zadań · 9 aktywnych</text>
               <circle cx="476" cy="406" r="5" fill="#41cd52"/>
             </g>
 
             <rect x="136" y="456" width="120" height="28" rx="14" fill="#0e9f6e"/>
-            <text x="160" y="474" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#ffffff">Nowy projekt</text>
+            <text x="160" y="474" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill="#ffffff" data-pl="Nowy projekt" data-en="New project">Nowy projekt</text>
 
             <g stroke="#0e9f6e" stroke-width="1.5" fill="none" opacity="0.55" stroke-dasharray="4 4">
               <path d="M560 250c-30 10-42 32-42 58"/>
@@ -412,13 +416,13 @@
               <text x="52" y="465" font-family="JetBrains Mono, monospace" font-size="8" fill="#7b8f83">60 FPS · QML</text>
             </g>
           </svg>
-          <div class="palette-float" aria-label="Paleta kolorów">
+          <div class="palette-float" aria-label="Paleta kolorów" data-pl-aria="Paleta kolorów" data-en-aria="Color palette">
             <span>Qt</span>
-            <button class="sw" style="background:#0e9f6e" data-hex="#0e9f6e" aria-label="Kopiuj #0e9f6e"></button>
-            <button class="sw" style="background:#0f766e" data-hex="#0f766e" aria-label="Kopiuj #0f766e"></button>
-            <button class="sw" style="background:#41cd52" data-hex="#41cd52" aria-label="Kopiuj #41cd52"></button>
-            <button class="sw" style="background:#0ea5e9" data-hex="#0ea5e9" aria-label="Kopiuj #0ea5e9"></button>
-            <button class="sw" style="background:#f5f8f6" data-hex="#f5f8f6" aria-label="Kopiuj #f5f8f6"></button>
+            <button class="sw" style="background:#0e9f6e" data-hex="#0e9f6e" aria-label="Kopiuj #0e9f6e" data-pl-aria="Kopiuj #0e9f6e" data-en-aria="Copy #0e9f6e"></button>
+            <button class="sw" style="background:#0f766e" data-hex="#0f766e" aria-label="Kopiuj #0f766e" data-pl-aria="Kopiuj #0f766e" data-en-aria="Copy #0f766e"></button>
+            <button class="sw" style="background:#41cd52" data-hex="#41cd52" aria-label="Kopiuj #41cd52" data-pl-aria="Kopiuj #41cd52" data-en-aria="Copy #41cd52"></button>
+            <button class="sw" style="background:#0ea5e9" data-hex="#0ea5e9" aria-label="Kopiuj #0ea5e9" data-pl-aria="Kopiuj #0ea5e9" data-en-aria="Copy #0ea5e9"></button>
+            <button class="sw" style="background:#f5f8f6" data-hex="#f5f8f6" aria-label="Kopiuj #f5f8f6" data-pl-aria="Kopiuj #f5f8f6" data-en-aria="Copy #f5f8f6"></button>
           </div>
         </div>
       </div>
@@ -430,29 +434,29 @@
       <div class="faq-grid">
         <div class="faq-intro">
           <div class="eyebrow">FAQ</div>
-          <h2>Zanim <em>zaczniemy.</em></h2>
-          <p>Najczęstsze pytania osób, które chcą nauczyć się Qt świadomie, a nie kolekcjonować tutoriale.</p>
+          <h2 data-pl-html="Zanim <em>zaczniemy.</em>" data-en-html="Before <em>we start.</em>">Zanim <em>zaczniemy.</em></h2>
+          <p data-pl="Najczęstsze pytania osób, które chcą nauczyć się Qt świadomie, a nie kolekcjonować tutoriale." data-en="The most common questions from people who want to learn Qt deliberately instead of collecting tutorials.">Najczęstsze pytania osób, które chcą nauczyć się Qt świadomie, a nie kolekcjonować tutoriale.</p>
         </div>
         <div class="faq-list">
           <details open>
-            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
-            <p>W Qt — tak. Zaczynamy od modelu obiektowego i pierwszego okna. Zakładamy jednak podstawy C++: klasy, dziedziczenie, wskaźniki, referencje i RAII. Jeśli ich nie masz, najpierw ogarnij C++ — Qt będzie wtedy znacznie prostsze.</p>
+            <summary><span data-pl="Czy kurs jest dla zupełnie początkujących?" data-en="Is this course for complete beginners?">Czy kurs jest dla zupełnie początkujących?</span> <span class="plus"></span></summary>
+            <p data-pl="W Qt — tak. Zaczynamy od modelu obiektowego i pierwszego okna. Zakładamy jednak podstawy C++: klasy, dziedziczenie, wskaźniki, referencje i RAII. Jeśli ich nie masz, najpierw ogarnij C++ — Qt będzie wtedy znacznie prostsze." data-en="In Qt — yes. We start with the object model and the first window. We do assume C++ basics: classes, inheritance, pointers, references and RAII. If those are new to you, learn C++ first — Qt will be much easier afterwards.">W Qt — tak. Zaczynamy od modelu obiektowego i pierwszego okna. Zakładamy jednak podstawy C++: klasy, dziedziczenie, wskaźniki, referencje i RAII. Jeśli ich nie masz, najpierw ogarnij C++ — Qt będzie wtedy znacznie prostsze.</p>
           </details>
           <details>
-            <summary>Czy platforma kompiluje mój kod? <span class="plus"></span></summary>
-            <p>Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do Qt Creator, budujesz i debugujesz we własnym projekcie. Platforma daje teorię, fragmenty kodu, quizy i notatki.</p>
+            <summary><span data-pl="Czy platforma kompiluje mój kod?" data-en="Does the platform compile my code?">Czy platforma kompiluje mój kod?</span> <span class="plus"></span></summary>
+            <p data-pl="Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do Qt Creator, budujesz i debugujesz we własnym projekcie. Platforma daje teorię, fragmenty kodu, quizy i notatki." data-en="No, and that is intentional. There is no compiler or playground here. You move the lesson code into Qt Creator, build and debug it in your own project. The platform gives you theory, code snippets, quizzes and notes.">Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do Qt Creator, budujesz i debugujesz we własnym projekcie. Platforma daje teorię, fragmenty kodu, quizy i notatki.</p>
           </details>
           <details>
-            <summary>Czego potrzebuję do nauki? <span class="plus"></span></summary>
-            <p>Komputera z Qt 6, Qt Creator i kompilatorem (MSVC, MinGW lub Clang) oraz CMake. Do kursu QML przyda się moduł Qt Quick. Do wątków i sieci nie potrzebujesz dodatkowych bibliotek — wszystko jest w Qt.</p>
+            <summary><span data-pl="Czego potrzebuję do nauki?" data-en="What do I need to learn?">Czego potrzebuję do nauki?</span> <span class="plus"></span></summary>
+            <p data-pl="Komputera z Qt 6, Qt Creator i kompilatorem (MSVC, MinGW lub Clang) oraz CMake. Do kursu QML przyda się moduł Qt Quick. Do wątków i sieci nie potrzebujesz dodatkowych bibliotek — wszystko jest w Qt." data-en="A computer with Qt 6, Qt Creator, a compiler (MSVC, MinGW or Clang) and CMake. For the QML course you will want the Qt Quick module. Threads and networking need no extra libraries — it is all part of Qt.">Komputera z Qt 6, Qt Creator i kompilatorem (MSVC, MinGW lub Clang) oraz CMake. Do kursu QML przyda się moduł Qt Quick. Do wątków i sieci nie potrzebujesz dodatkowych bibliotek — wszystko jest w Qt.</p>
           </details>
           <details>
-            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
-            <p>Łącznie to około 37 godzin lekcji i drugie tyle praktyki we własnym projekcie. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomej architektury i wydajności. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+            <summary><span data-pl="Ile czasu zajmie cała ścieżka?" data-en="How long does the whole path take?">Ile czasu zajmie cała ścieżka?</span> <span class="plus"></span></summary>
+            <p data-pl="Łącznie to około 37 godzin lekcji i drugie tyle praktyki we własnym projekcie. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomej architektury i wydajności. Tempo zależy od Ciebie; platforma pamięta postęp." data-en="In total it is about 37 hours of lessons and as much again in practice in your own project. At one lesson a day — a month to solid foundations, two to three months to deliberate architecture and performance. The pace is up to you; the platform remembers your progress.">Łącznie to około 37 godzin lekcji i drugie tyle praktyki we własnym projekcie. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomej architektury i wydajności. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
           </details>
           <details>
-            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
-            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+            <summary><span data-pl="Czy dostanę certyfikat?" data-en="Will I get a certificate?">Czy dostanę certyfikat?</span> <span class="plus"></span></summary>
+            <p data-pl="Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania." data-en="The platform saves completed lessons, quiz scores, XP level and badges. This is a demo version — PDF certificate generation is not part of this release.">Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
           </details>
         </div>
       </div>
@@ -463,12 +467,12 @@
     <div class="wrap">
       <div class="cta-panel">
         <div>
-          <h2>Otwórz Qt Creator.<br>I <em>zacznij.</em></h2>
-          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+          <h2 data-pl-html="Otwórz Qt Creator.<br>I <em>zacznij.</em>" data-en-html="Open Qt Creator.<br>And <em>begin.</em>">Otwórz Qt Creator.<br>I <em>zacznij.</em></h2>
+          <p data-pl="Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie." data-en="No sign-up, no card. Progress is saved in your browser, and you can return to any lesson at any time.">Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
         </div>
         <div class="cta-actions">
-          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
-          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+          <a href="platform.html#/dashboard" class="btn btn--primary"><span data-pl="Przejdź do platformy" data-en="Go to the platform">Przejdź do platformy</span> <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost" data-pl="Najpierw program" data-en="Program first">Najpierw program</a>
         </div>
       </div>
     </div>
@@ -482,37 +486,37 @@
         <div class="footer-brand">
           <a href="index.html" class="logo">
             <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>SIGNAL<small>akademia Qt</small></span>
+            <span>SIGNAL<small data-pl="akademia Qt" data-en="Qt academy">akademia Qt</small></span>
           </a>
-          <p>Niezbędnik warsztatowy dla osób, które chcą zrozumieć Qt. Obiekty, sygnały, QML i architektura bez zbędnych ozdobników.</p>
+          <p data-pl="Niezbędnik warsztatowy dla osób, które chcą zrozumieć Qt. Obiekty, sygnały, QML i architektura bez zbędnych ozdobników." data-en="A workshop companion for people who want to understand Qt. Objects, signals, QML and architecture without unnecessary decoration.">Niezbędnik warsztatowy dla osób, które chcą zrozumieć Qt. Obiekty, sygnały, QML i architektura bez zbędnych ozdobników.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
-            <h3>Platforma</h3>
-            <a href="platform.html#/dashboard">Panel nauki</a>
-            <a href="platform.html#/courses">Katalog kursów</a>
-            <a href="platform.html#/cheatsheet">Ściągawka</a>
-            <a href="platform.html#/badges">Odznaki</a>
+            <h3 data-pl="Platforma" data-en="Platform">Platforma</h3>
+            <a href="platform.html#/dashboard" data-pl="Panel nauki" data-en="Learning panel">Panel nauki</a>
+            <a href="platform.html#/courses" data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</a>
+            <a href="platform.html#/cheatsheet" data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</a>
+            <a href="platform.html#/badges" data-pl="Odznaki" data-en="Badges">Odznaki</a>
           </div>
           <div class="footer-col">
-            <h3>Ścieżki</h3>
-            <a href="platform.html#/path/core">Qt — fundamenty</a>
-            <a href="platform.html#/path/advanced">Qt — poziom ninja</a>
-            <a href="platform.html#/course/fundamenty">Fundamenty Qt</a>
-            <a href="platform.html#/course/sygnaly">Sygnały i sloty</a>
+            <h3 data-pl="Ścieżki" data-en="Paths">Ścieżki</h3>
+            <a href="platform.html#/path/core" data-pl="Qt — fundamenty" data-en="Qt — foundations">Qt — fundamenty</a>
+            <a href="platform.html#/path/advanced" data-pl="Qt — poziom ninja" data-en="Qt — ninja level">Qt — poziom ninja</a>
+            <a href="platform.html#/course/fundamenty" data-pl="Fundamenty Qt" data-en="Qt foundations">Fundamenty Qt</a>
+            <a href="platform.html#/course/sygnaly" data-pl="Sygnały i sloty" data-en="Signals and slots">Sygnały i sloty</a>
           </div>
           <div class="footer-col">
-            <h3>Informacje</h3>
+            <h3 data-pl="Informacje" data-en="Information">Informacje</h3>
             <a href="#faq">FAQ</a>
-            <a href="#metoda">Metoda</a>
-            <a href="README.md">Dokumentacja</a>
-            <a href="platform.html#/dashboard">Zacznij naukę</a>
+            <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+            <a href="README.md" data-pl="Dokumentacja" data-en="Documentation">Dokumentacja</a>
+            <a href="platform.html#/dashboard" data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 SIGNAL · akademia Qt</div>
-        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+        <div>© 2026 SIGNAL · <span data-pl="akademia Qt" data-en="Qt academy">akademia Qt</span></div>
+        <div class="made"><span></span> <span data-pl="Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce" data-en="Demo version — progress is saved locally in your browser">Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</span></div>
       </div>
     </div>
   </footer>
